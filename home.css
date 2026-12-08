@@ -187,118 +187,122 @@ button { font: inherit; color: inherit; }
 }
 
 /* =========================================================
-   HERO: IMAGEM DA MARIA + PARALLAX E ESCURECIMENTO NO SCROLL
+   HERO INTERATIVA (ZEROHUB × GENTECH DARK GLASS + ESMERALDA)
    ========================================================= */
-.hero-section {
+.anim-scope:not(.in-view) * {
+  animation-play-state: paused !important;
+}
+
+html.tab-hidden * {
+  animation-play-state: paused !important;
+}
+
+.hero {
   position: relative;
   height: 100svh;
-  min-height: 620px;
+  min-height: 660px;
   max-height: 980px;
   width: 100%;
   overflow: hidden;
   background: #070708;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.hero-media {
-  position: absolute;
-  inset: -4% 0 -8% 0;
-  z-index: 1;
-  will-change: transform, filter;
-  transform-origin: center 54%;
-}
-
-.hero-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 52%;
-  user-select: none;
-  pointer-events: none;
-}
-
-/* Contraste suave no topo para leitura limpa da headline sobre o céu claro */
-.hero-top-vignette {
+.hero-ambient {
   position: absolute;
   inset: 0;
-  z-index: 3;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(7, 10, 8, 0.52) 0%, rgba(7, 10, 8, 0.24) 26%, rgba(7, 10, 8, 0) 48%),
-    radial-gradient(ellipse 85% 42% at 50% 18%, rgba(7, 10, 8, 0.34) 0%, transparent 72%);
+    radial-gradient(ellipse 68% 52% at 50% 42%, rgba(34, 197, 94, 0.14) 0%, rgba(16, 185, 129, 0.04) 44%, transparent 74%),
+    radial-gradient(circle at 14% 72%, rgba(52, 211, 153, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 86% 26%, rgba(110, 231, 183, 0.07) 0%, transparent 38%);
 }
 
-/* Camada de escurecimento contínuo controlada pelo scroll */
-.hero-darken-veil {
+.hero-grid {
   position: absolute;
   inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 95% 78% at 50% 52%, rgba(7, 7, 8, 0.72) 0%, rgba(7, 7, 8, 0.94) 68%, #070708 100%),
-    linear-gradient(180deg, rgba(7, 7, 8, 0.86) 0%, #070708 100%);
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: var(--cw, 96px) var(--ch, 96px);
+  background-position: center top;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, #000 22%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, #000 22%, #000 72%, transparent 100%);
+}
+
+.js .hero-grid {
   opacity: 0;
-  will-change: opacity;
+  transition: opacity 450ms var(--ease);
 }
 
-/* Emenda inferior longa e contínua para fundir o gramado no #070708 sem linha de corte */
-.hero-bottom-seam {
+.js .hero.started .hero-grid {
+  opacity: 1;
+}
+
+.lit {
   position: absolute;
   left: 0;
-  right: 0;
-  bottom: 0;
-  height: 30vh;
-  z-index: 5;
+  top: 0;
+  width: var(--cw, 96px);
+  height: var(--ch, 96px);
+  background: rgba(34, 197, 94, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(110, 231, 183, 0.24);
+  opacity: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(7, 7, 8, 0) 0%, rgba(7, 7, 8, 0.45) 48%, rgba(7, 7, 8, 0.9) 82%, #070708 100%);
 }
 
-/* Headline equilibrada no céu acima dos produtos (sem ficar colada no topo) */
-.hero-copy {
-  position: absolute;
-  top: clamp(104px, 14.5vh, 160px);
-  left: 50%;
-  transform: translate3d(-50%, 0, 0);
-  z-index: 8;
-  width: min(880px, calc(100% - 36px));
-  text-align: center;
-  will-change: transform, opacity;
-}
-
-.hero-eyebrow {
-  display: inline-flex;
+/* Centro da hero: palavra arrastável + selbox + subtítulo + CTAs */
+.hero-center {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #ecfdf5;
-  background: rgba(7, 12, 9, 0.48);
-  border: 1px solid rgba(110, 231, 183, 0.34);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  margin-bottom: 12px;
+  text-align: center;
+  padding: 52px 20px 0;
+  max-width: 780px;
 }
 
-.eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 12px #4ade80;
+.hero-word {
+  position: relative;
+  display: inline-block;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.js .hero-word {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 460ms var(--ease), transform 460ms var(--ease);
+}
+
+.js .hero.ready .hero-word {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-word.can-drag {
+  cursor: grab;
+}
+
+.hero-word.drag {
+  cursor: grabbing;
+  transition: none !important;
 }
 
 .hero-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+  font-size: clamp(2.65rem, 6.6vw, 5.45rem);
   font-weight: 800;
-  line-height: 1.07;
-  letter-spacing: -0.032em;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
   color: #ffffff;
-  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  padding: 0.16em 0.22em 0.18em;
 }
 
 .hero-title em {
@@ -306,91 +310,558 @@ button { font: inherit; color: inherit; }
   font-style: italic;
   font-weight: 400;
   font-size: 1.12em;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   color: #bbf7d0;
 }
 
-.hero-sub {
-  margin: 10px auto 0;
-  max-width: 680px;
-  font-size: clamp(0.88rem, 1.12vw, 0.98rem);
-  line-height: 1.48;
-  color: rgba(248, 252, 249, 0.92);
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.48);
+.title-dot {
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  border-radius: 0.055em;
+  background: var(--emerald-grad);
+  box-shadow: 0 0 22px rgba(74, 222, 128, 0.7);
+  margin-left: 0.06em;
+  vertical-align: baseline;
 }
 
-/* Botão/indicador de rolagem na base */
-.hero-scroll-hint {
+.selbox {
   position: absolute;
-  bottom: clamp(24px, 4.5vh, 42px);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 8;
+  inset: 0;
+  border: 1px dashed rgba(110, 231, 183, 0.36);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.js .hero-word .selbox {
+  opacity: 0;
+  transition: opacity 380ms var(--ease) 160ms;
+}
+
+.js .hero.started .hero-word .selbox {
+  opacity: 1;
+}
+
+.selbox b {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: #0d1611;
+  border: 1.5px solid #4ade80;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.45);
+}
+
+.selbox b:nth-child(1) { left: -5px; top: -5px; }
+.selbox b:nth-child(2) { left: calc(50% - 5px); top: -5px; }
+.selbox b:nth-child(3) { right: -5px; top: -5px; }
+.selbox b:nth-child(4) { left: -5px; bottom: -5px; }
+.selbox b:nth-child(5) { left: calc(50% - 5px); bottom: -5px; }
+.selbox b:nth-child(6) { right: -5px; bottom: -5px; }
+
+.hero-sub {
+  margin: 22px auto 0;
+  max-width: 520px;
+  font-size: clamp(0.95rem, 1.35vw, 1.08rem);
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.hero-ctas {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Peças flutuantes (produtos Apple + widgets interativos) */
+.fl {
+  position: absolute;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+.js .fl {
+  opacity: 0;
+  transform: translateY(16px) scale(0.95);
+  transition: opacity 480ms var(--ease), transform 480ms var(--ease);
+}
+
+.js .hero.started .fl {
+  opacity: 1;
+  transform: none;
+}
+
+.drift {
+  animation: driftA var(--dur, 8.6s) ease-in-out var(--del, 0s) infinite alternate;
+}
+
+.drift.d-b { animation-name: driftB; }
+.drift.d-c { animation-name: driftC; }
+
+@keyframes driftA {
+  from { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+  to { transform: translate3d(4px, -11px, 0) rotate(calc(var(--r, 0deg) + 1.2deg)); }
+}
+
+@keyframes driftB {
+  from { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+  to { transform: translate3d(-4px, 10px, 0) rotate(calc(var(--r, 0deg) - 1.2deg)); }
+}
+
+@keyframes driftC {
+  from { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+  to { transform: translate3d(3px, -9px, 0) rotate(calc(var(--r, 0deg) + 0.9deg)); }
+}
+
+/* 4 Produtos Apple flutuando na hero */
+.fl-prod {
+  pointer-events: none;
+}
+
+.fl-prod img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  filter:
+    drop-shadow(0 28px 42px rgba(0, 0, 0, 0.78))
+    drop-shadow(0 0 26px rgba(34, 197, 94, 0.14));
+}
+
+.prod-iphone {
+  left: 5%;
+  top: 14%;
+  width: clamp(104px, 10vw, 148px);
+}
+
+.prod-macbook {
+  left: 2%;
+  top: 57%;
+  width: clamp(235px, 24vw, 350px);
+}
+
+.prod-airpods {
+  right: 7.5%;
+  top: 14%;
+  width: clamp(96px, 9.2vw, 138px);
+}
+
+.prod-macmini {
+  right: 5.5%;
+  top: 56%;
+  width: clamp(118px, 11.5vw, 166px);
+}
+
+/* Posições dos widgets dinâmicos na hero (desktop) */
+#htg { left: 40%; top: 13.5%; z-index: 4; }
+#hc1 { right: 2.5%; top: 37%; z-index: 4; }
+#hc2 { left: 30%; bottom: 5.5%; z-index: 4; }
+#hcode { right: 22%; bottom: 4.5%; width: 256px; z-index: 4; }
+#htile { left: 21%; top: 27%; z-index: 4; }
+
+/* Chave dinâmica em vidro fosco escuro */
+.gt-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  font-size: 0.8rem;
+  gap: 12px;
+  background: rgba(16, 20, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 14px;
+  padding: 9px 13px 9px 15px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-size: 0.84rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.92);
-  background: rgba(7, 10, 8, 0.54);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition: opacity 0.3s ease, border-color 0.25s ease, transform 0.25s var(--spring);
+  color: #f3f7f4;
   white-space: nowrap;
 }
 
-.hero-scroll-hint:hover {
-  border-color: rgba(110, 231, 183, 0.48);
-  transform: translateX(-50%) translateY(-2px);
+.gt-switch {
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--emerald-grad);
+  position: relative;
+  flex-shrink: 0;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.45);
 }
 
-.hero-scroll-hint svg {
-  color: #4ade80;
-  animation: scrollNudge 2s ease-in-out infinite;
+.gt-switch::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #05160c;
+  transform: translateX(18px);
+  animation: gtSw 6s cubic-bezier(0.77, 0, 0.175, 1) infinite;
 }
 
-@keyframes scrollNudge {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(3px); }
+@keyframes gtSw {
+  0%, 45% { transform: translateX(18px); }
+  50%, 95% { transform: translateX(0); }
+  100% { transform: translateX(18px); }
+}
+
+/* Tile de ícone */
+.gt-tile {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  background: rgba(16, 21, 19, 0.78);
+  border: 1px solid rgba(110, 231, 183, 0.24);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
+  display: grid;
+  place-items: center;
+}
+
+.gt-tile svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Janela macOS escura digitando ficha técnica */
+.gt-win {
+  background: rgba(14, 17, 16, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 14px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.gt-win-bar {
+  height: 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.gt-win-bar span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.gt-win-bar span:nth-child(1) { background: rgba(248, 113, 113, 0.7); }
+.gt-win-bar span:nth-child(2) { background: rgba(250, 204, 21, 0.7); }
+.gt-win-bar span:nth-child(3) { background: rgba(74, 222, 128, 0.75); }
+
+.gt-win-bar em {
+  margin-left: auto;
+  font-style: normal;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.65rem;
+  color: var(--text-soft);
+}
+
+.gt-code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.71rem;
+  line-height: 1.72;
+  color: rgba(220, 236, 226, 0.58);
+  padding: 12px 14px;
+  white-space: pre;
+  min-height: 98px;
+}
+
+.gt-code b {
+  color: #6ee7b7;
+  font-weight: 600;
+}
+
+.tc {
+  display: inline-block;
+  width: 1.5px;
+  height: 12px;
+  background: #4ade80;
+  margin-left: 2px;
+  vertical-align: -2px;
+  animation: tcb 0.8s step-end infinite;
+}
+
+@keyframes tcb { 50% { opacity: 0; } }
+
+/* Balões de atendimento ao vivo em vidro fosco */
+.gt-comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(15, 19, 17, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 15px;
+  padding: 11px 15px 11px 11px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  min-width: 235px;
+  max-width: 280px;
+  text-align: left;
+}
+
+.gt-av {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(110, 231, 183, 0.35);
+  display: grid;
+  place-items: center;
+  padding: 6px;
+}
+
+.gt-av img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.gt-comment small {
+  display: block;
+  font-size: 0.72rem;
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.gt-comment small em {
+  font-style: normal;
+  color: var(--emerald-bright);
+  font-weight: 500;
+  margin-left: 5px;
+}
+
+.gt-comment p {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: rgba(235, 245, 239, 0.86);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 3px;
+  padding: 5px 0 2px;
+}
+
+.dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #6ee7b7;
+  animation: gtDot 1s infinite;
+}
+
+.dots i:nth-child(2) { animation-delay: 0.15s; }
+.dots i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes gtDot {
+  50% { transform: translateY(-3px); opacity: 0.35; }
+}
+
+.msg-in {
+  display: inline-block;
+  animation: msgIn 260ms var(--ease);
+}
+
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Cursores multiplayer na GPU (WAAPI) */
+.cur {
+  position: absolute;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.cur svg {
+  width: 15px;
+  height: 17px;
+  margin-left: -4px;
+  transform-origin: top left;
+  transition: transform 140ms var(--ease);
+}
+
+.cur span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ffffff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-left: 8px;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 140ms var(--ease);
+}
+
+.js .hero .cur {
+  opacity: 0;
+  transition: opacity 320ms var(--ease);
+}
+
+.js .hero .cur.vis {
+  opacity: 1;
+}
+
+.cur.click svg { transform: scale(0.82); }
+.cur.click span { transform: translate(1px, 1px); }
+
+.cur::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cur.click::before {
+  animation: curRipple 440ms var(--ease);
+}
+
+@keyframes curRipple {
+  0% { opacity: 0.75; transform: scale(0.75); }
+  100% { opacity: 0; transform: scale(1.7); }
 }
 
 /* =========================================================
-   MUNDO ESCURO CONTÍNUO (SOBREPOSIÇÃO DIRETA — ZERO VAZIO)
+   MUNDO ESCURO CONTÍNUO + STATEMENT PALAVRA POR PALAVRA
    ========================================================= */
 .dark-world {
   position: relative;
   z-index: 20;
-  margin-top: -10vh;
-  padding-top: 2vh;
-  background:
-    radial-gradient(ellipse 75% 340px at 50% 0%, rgba(34, 197, 94, 0.1) 0%, rgba(7, 7, 8, 0) 65%),
-    linear-gradient(180deg, rgba(7, 7, 8, 0) 0%, rgba(7, 7, 8, 0.78) 6vh, #070708 11vh);
+  background: #070708;
+}
+
+.section-statement {
+  position: relative;
+  padding: clamp(54px, 7vw, 96px) 0 clamp(26px, 3.5vw, 48px);
+}
+
+.statement-inner {
+  position: relative;
+  text-align: center;
+  max-width: 920px;
+}
+
+.statement-inner::before {
+  content: "";
+  position: absolute;
+  inset: -40px -10%;
+  background: radial-gradient(rgba(110, 231, 183, 0.22) 1px, transparent 1.3px) 0 0 / 18px 18px;
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+  mask-image: radial-gradient(closest-side, #000, transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.statement-text {
+  margin: 0 auto;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.8vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.statement-text .w {
+  color: rgba(235, 245, 239, 0.2);
+  transition: color 240ms ease;
+}
+
+.statement-text .w.on {
+  color: #ffffff;
+}
+
+/* Faixa contínua de diferenciais (marquee estilo ZeroHub) */
+.gt-marquee {
+  position: relative;
+  z-index: 2;
+  padding: 18px 0 36px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.gt-mq-track {
+  display: flex;
+  width: max-content;
+  animation: gtMq 36s linear infinite;
+}
+
+.gt-mq-track span {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: rgba(235, 245, 239, 0.56);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding-right: 40px;
+}
+
+.gt-mq-track span::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.65);
+}
+
+@keyframes gtMq {
+  to { transform: translateX(-50%); }
 }
 
 .ambient-grid {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.32;
+  opacity: 0.28;
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
   background-size: 64px 64px;
-  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 84%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 84%, transparent 100%);
 }
 
 .section {
   position: relative;
   z-index: 2;
-  padding: clamp(64px, 7.5vw, 108px) 0;
+  padding: clamp(60px, 7.2vw, 104px) 0;
 }
 
 .section-lineup {
-  padding-top: clamp(28px, 4vw, 52px);
+  padding-top: clamp(24px, 3.5vw, 48px);
 }
 
 .kicker {
@@ -574,7 +1045,9 @@ button { font: inherit; color: inherit; }
   padding: 24px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  background: #0c0e0e;
+  background:
+    radial-gradient(ellipse 90% 70% at 65% 85%, rgba(34, 197, 94, 0.12) 0%, transparent 66%),
+    #050607;
   overflow: hidden;
   text-align: left;
   cursor: pointer;
@@ -602,6 +1075,37 @@ button { font: inherit; color: inherit; }
   object-position: center bottom;
   z-index: -2;
   transition: transform 0.7s var(--spring), filter 0.45s ease;
+}
+
+.cat-iphone .cat-bg {
+  object-position: 54% bottom;
+}
+
+.cat-bg-mac {
+  width: 116%;
+  height: auto;
+  left: -8%;
+  bottom: 14%;
+}
+
+.cat-bg-cutout {
+  inset: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.8));
+}
+
+.cat-bg-airpods {
+  width: 56%;
+  height: auto;
+  right: 6%;
+  bottom: -10%;
+}
+
+.cat-bg-acessorios {
+  width: 78%;
+  height: auto;
+  right: -4%;
+  bottom: 12%;
 }
 
 .cat-scrim {
@@ -1605,6 +2109,14 @@ button { font: inherit; color: inherit; }
 /* =========================================================
    RESPONSIVO (TABLET E MOBILE)
    ========================================================= */
+@media (max-width: 1120px) {
+  .hide-t { display: none !important; }
+  #hcode { right: 3%; bottom: 6%; width: 224px; }
+  #hc1 { right: 4%; top: 28%; }
+  .prod-macbook { left: -2%; width: 230px; }
+  .prod-macmini { right: 2%; width: 175px; }
+}
+
 @media (max-width: 980px) {
   .nav-links { display: none; }
 
@@ -1631,19 +2143,98 @@ button { font: inherit; color: inherit; }
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
+  .hide-m { display: none !important; }
+
   .container {
     width: calc(100% - 28px);
   }
 
-  .hero-section {
-    height: 92svh;
-    min-height: 580px;
+  .hero {
+    height: 94svh;
+    min-height: 620px;
   }
 
-  .hero-img {
-    object-position: 50% 54%;
+  .hero-grid {
+    background-size: 64px 64px;
   }
+
+  .hero-center {
+    padding: 46px 16px 0;
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 11vw, 3.1rem);
+  }
+
+  .hero-sub {
+    font-size: 0.9rem;
+    max-width: 310px;
+    margin-top: 16px;
+  }
+
+  .hero-ctas {
+    margin-top: 20px;
+    gap: 10px;
+  }
+
+  .hero-ctas .btn-emerald,
+  .hero-ctas .btn-glass {
+    padding: 11px 18px;
+    font-size: 0.85rem;
+  }
+
+  /* 4 Produtos Apple reais enquadrados ao redor do título no celular */
+  .prod-iphone {
+    left: 4%;
+    top: 11.5%;
+    width: 80px;
+  }
+
+  .prod-macbook {
+    left: auto;
+    right: -2%;
+    top: 13%;
+    width: 168px;
+  }
+
+  .prod-airpods {
+    right: auto;
+    left: 5%;
+    top: auto;
+    bottom: 12%;
+    width: 78px;
+  }
+
+  .prod-macmini {
+    right: 6%;
+    top: auto;
+    bottom: 11%;
+    width: 88px;
+  }
+
+  /* Widgets dinâmicos compactos no mobile */
+  #htg {
+    left: 50%;
+    top: 11.5%;
+    transform: translateX(-50%);
+    display: none;
+  }
+
+  #hc2 {
+    left: 50%;
+    bottom: 2.5%;
+    transform: translateX(-50%);
+  }
+
+  #hc2 .gt-comment {
+    min-width: 0;
+    max-width: 268px;
+    padding: 9px 12px 9px 10px;
+  }
+
+  #cs { left: 6% !important; top: 30% !important; }
+  #ca { left: 62% !important; top: 73% !important; }
 
   .nav-inner {
     padding: 8px 10px 8px 14px;
@@ -1663,26 +2254,12 @@ button { font: inherit; color: inherit; }
     font-size: 0.78rem;
   }
 
-  .hero-copy {
-    top: clamp(110px, 16vh, 148px);
+  .section-statement {
+    padding: 44px 0 22px;
   }
 
-  .hero-title {
-    font-size: 2rem;
-  }
-
-  .hero-sub {
-    font-size: 0.9rem;
-    max-width: 330px;
-  }
-
-  .dark-world {
-    margin-top: -8vh;
-    padding-top: 1vh;
-  }
-
-  .section-lineup {
-    padding-top: 22px;
+  .statement-text {
+    font-size: 1.55rem;
   }
 
   .bento-categories {
@@ -1728,5 +2305,8 @@ button { font: inherit; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .hero-scroll-hint svg { animation: none; }
+  .drift, .gt-switch::after, .gt-mq-track, .tc, .dots i, .mini-dot.is-live { animation: none !important; }
+  .js .fl, .js .hero-word, .js .hero .cur { opacity: 1 !important; transform: none !important; }
+  .js .hero-grid, .js .hero-word .selbox { opacity: 1 !important; }
+  .statement-text .w { color: #ffffff !important; }
 }

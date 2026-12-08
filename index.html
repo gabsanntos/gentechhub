@@ -8,7 +8,7 @@
   <meta name="description" content="MacBook, Mac mini, iPhone, AirPods e acessórios Apple por encomenda na configuração exata da sua rotina. Consultoria técnica, garantia oficial Apple e entrega em todo o Brasil." />
   <meta property="og:title" content="GenTech — Ecossistema Apple sob medida" />
   <meta property="og:description" content="O setup Apple de quem vive do que cria. Escolha a configuração exata sem pagar por sobra." />
-  <meta property="og:image" content="https://gentechhub.com.br/assets/home/hero-maria.jpg" />
+  <meta property="og:image" content="https://gentechhub.com.br/assets/capa-mac-ideal.jpg" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="./assets/logo-gentech-mark.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,40 +46,127 @@
 
   <main id="topo">
     <!-- =========================================================
-         HERO: IMAGEM DA MARIA + ANIMAÇÃO SUAVE DE SCROLL
-         E ESCURECIMENTO CONTÍNUO DIRETO PARA A LINHA APPLE 2026
+         HERO INTERATIVA ESTILO ZEROHUB × GENTECH (DARK GLASS + ESMERALDA)
+         GRADE INTERATIVA + PRODUTOS APPLE FLUTUANDO + CURSORES + WIDGETS AO VIVO
          ========================================================= -->
-    <section class="hero-section" id="heroSection" aria-label="Apresentação GenTech">
-      <div class="hero-media" id="heroMedia">
-        <img
-          src="./assets/home/hero-maria.jpg"
-          alt="Ecossistema Apple sobre mesa de madeira em campo gramado ao entardecer"
-          class="hero-img"
-          decoding="async"
-          fetchpriority="high"
-        />
-      </div>
+    <section class="hero anim-scope in-view" id="inicio" aria-label="GenTech Ecossistema Apple">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="hero-grid" id="heroGrid" aria-hidden="true"></div>
 
-      <!-- Contraste suave no céu + camada de escurecimento no scroll -->
-      <div class="hero-top-vignette" aria-hidden="true"></div>
-      <div class="hero-darken-veil" id="heroDarkenVeil" aria-hidden="true"></div>
-      <div class="hero-bottom-seam" aria-hidden="true"></div>
-
-      <!-- Conteúdo principal equilibrado no céu acima dos produtos -->
-      <div class="hero-copy" id="heroCopy">
-        <div class="hero-eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span>GenTech · Ecossistema Apple</span>
+      <!-- 4 Produtos Apple flutuando em camadas (com parallax no scroll) -->
+      <div class="fl fl-prod prod-iphone" data-parallax="0.16" style="transition-delay:80ms" aria-hidden="true">
+        <div class="prod-float drift" style="--r:-7deg;--dur:8.6s;--del:-1.2s">
+          <img src="./assets/home/hero-iphone.png" alt="iPhone" draggable="false" />
         </div>
-        <h1 class="hero-title">O setup Apple de quem <em>trabalha sério</em>.</h1>
-        <p class="hero-sub">MacBook, Mac mini, iPhone e áudio sob encomenda na configuração exata da sua rotina.</p>
       </div>
 
-      <!-- Indicador discreto de rolagem na base -->
-      <a class="hero-scroll-hint" id="heroScrollHint" href="#linha-apple" aria-label="Ver Linha Apple 2026">
-        <span>Explorar Linha Apple 2026</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-      </a>
+      <div class="fl fl-prod prod-macbook" data-parallax="0.24" style="transition-delay:140ms" aria-hidden="true">
+        <div class="prod-float drift d-b" style="--r:-4deg;--dur:10.2s;--del:-3.4s">
+          <img src="./assets/home/hero-macbook.png" alt="MacBook" draggable="false" />
+        </div>
+      </div>
+
+      <div class="fl fl-prod prod-airpods" data-parallax="0.19" style="transition-delay:190ms" aria-hidden="true">
+        <div class="prod-float drift d-c" style="--r:5deg;--dur:8.1s;--del:-2.1s">
+          <img src="./assets/home/hero-airpods.png" alt="AirPods Pro" draggable="false" />
+        </div>
+      </div>
+
+      <div class="fl fl-prod prod-macmini" data-parallax="0.22" style="transition-delay:240ms" aria-hidden="true">
+        <div class="prod-float drift" style="--r:3deg;--dur:9.5s;--del:-4.1s">
+          <img src="./assets/home/hero-macmini.png" alt="Mac mini" draggable="false" />
+        </div>
+      </div>
+
+      <!-- Chave dinâmica "Configuração sob medida" (estilo ZeroHub em vidro escuro) -->
+      <div class="fl" id="htg" data-parallax="0.1" style="transition-delay:170ms" aria-hidden="true">
+        <div class="gt-toggle drift d-c" style="--dur:9.2s;--del:-1.8s">
+          <span>Configuração sob medida</span>
+          <span class="gt-switch"></span>
+        </div>
+      </div>
+
+      <!-- Janela de código / ficha técnica digitando ao vivo (desktop) -->
+      <div class="fl hide-m" id="hcode" data-parallax="0.14" style="transition-delay:230ms" aria-hidden="true">
+        <div class="gt-win drift d-c" style="--r:2.5deg;--dur:9.6s;--del:-1.4s">
+          <div class="gt-win-bar">
+            <span></span><span></span><span></span>
+            <em>gentech-config</em>
+          </div>
+          <div class="gt-code" id="typeCode">rotina: <b>vídeo 4K + código</b>
+modelo: <b>MacBook Pro 14" M5</b>
+memória: <b>24GB RAM · 1TB SSD</b>
+garantia: <b>Apple oficial 1 ano</b></div>
+        </div>
+      </div>
+
+      <!-- Balões de atendimento ao vivo (com digitação e troca automática) -->
+      <div class="fl hide-m" id="hc1" data-parallax="0.12" style="transition-delay:300ms" aria-hidden="true">
+        <div class="gt-comment drift d-b" style="--dur:8.8s;--del:-3.0s">
+          <span class="gt-av"><img src="./assets/logo-gentech-mark.png" alt="" /></span>
+          <div>
+            <small>GenTech <em>agora</em></small>
+            <p data-type data-cycle="MacBook Pro M5 24GB fechado ✓|iPhone 18 Pro Max sob encomenda ✓|Orçamento enviado no WhatsApp!">MacBook Pro M5 24GB fechado ✓</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fl" id="hc2" data-parallax="0.11" style="transition-delay:370ms" aria-hidden="true">
+        <div class="gt-comment drift" style="--dur:9.4s;--del:-2.2s">
+          <span class="gt-av"><img src="./assets/logo-gentech-mark.png" alt="" /></span>
+          <div>
+            <small>GenTech <em>ao vivo</em></small>
+            <p data-type data-cycle="Lacrado · Garantia oficial Apple ✓|Entrega em Araruama ou envio segurado ✓|Sem pagar por sobra na configuração ✓">Lacrado · Garantia oficial Apple ✓</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ícone tile flutuante sutil -->
+      <div class="fl hide-t" id="htile" data-parallax="0.15" style="transition-delay:260ms" aria-hidden="true">
+        <div class="gt-tile drift d-b" style="--dur:8.3s;--del:-2.6s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+        </div>
+      </div>
+
+      <!-- Bloco central arrastável com selbox estilo ZeroHub -->
+      <div class="hero-center">
+        <div class="hero-word" id="heroWord">
+          <h1 class="hero-title">Seu trabalho<br />pede <em>Apple</em><span class="title-dot" aria-hidden="true"></span></h1>
+          <div class="selbox" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+        </div>
+
+        <p class="hero-sub">MacBook, Mac mini, iPhone e AirPods por encomenda na configuração exata da sua rotina.</p>
+
+        <div class="hero-ctas">
+          <a class="btn-emerald" href="#linha-apple">
+            <span>Explorar Linha 2026</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </a>
+          <a class="btn-glass" href="./mac-ideal/">Fazer teste Mac Ideal</a>
+        </div>
+      </div>
+
+      <!-- Cursores multiplayer animados na GPU (WAAPI — pausam fora da tela) -->
+      <div class="cur hide-m" data-path="0" data-ox="-60" data-oy="-80" data-delay="120" style="left:31%;top:26%;color:#22c55e" aria-hidden="true">
+        <svg viewBox="0 0 15 17"><path d="M1 1l13 6-6 2-3 6z" fill="#22c55e" stroke="#070708" stroke-width="1.1"/></svg>
+        <span style="background:#16a34a">MacBook M5</span>
+      </div>
+      <div class="cur" id="cs" data-path="1" data-ox="-100" data-oy="-20" data-delay="200" style="left:17%;top:45%;color:#14b8a6" aria-hidden="true">
+        <svg viewBox="0 0 15 17"><path d="M1 1l13 6-6 2-3 6z" fill="#14b8a6" stroke="#070708" stroke-width="1.1"/></svg>
+        <span style="background:#0d9488">iPhone 18 Pro Max</span>
+      </div>
+      <div class="cur" id="ca" data-path="2" data-ox="100" data-oy="-40" data-delay="280" style="left:72%;top:42%;color:#38bdf8" aria-hidden="true">
+        <svg viewBox="0 0 15 17"><path d="M1 1l13 6-6 2-3 6z" fill="#38bdf8" stroke="#070708" stroke-width="1.1"/></svg>
+        <span style="background:#0284c7">Mac Ideal</span>
+      </div>
+      <div class="cur hide-m" data-path="3" data-ox="-80" data-oy="60" data-delay="360" style="left:25%;top:72%;color:#818cf8" aria-hidden="true">
+        <svg viewBox="0 0 15 17"><path d="M1 1l13 6-6 2-3 6z" fill="#818cf8" stroke="#070708" stroke-width="1.1"/></svg>
+        <span style="background:#4f46e5">Encomenda</span>
+      </div>
+      <div class="cur hide-m" data-path="4" data-ox="90" data-oy="80" data-delay="440" style="left:66%;top:76%;color:#f59e0b" aria-hidden="true">
+        <svg viewBox="0 0 15 17"><path d="M1 1l13 6-6 2-3 6z" fill="#f59e0b" stroke="#070708" stroke-width="1.1"/></svg>
+        <span style="background:#d97706">Você</span>
+      </div>
     </section>
 
     <!-- =========================================================
@@ -87,6 +174,15 @@
          ========================================================= -->
     <div class="dark-world">
       <div class="ambient-grid" aria-hidden="true"></div>
+
+      <!-- =========================================================
+           STATEMENT COM REVELAÇÃO PALAVRA POR PALAVRA NO SCROLL (ZEROHUB)
+           ========================================================= -->
+      <section class="section section-statement" id="statement">
+        <div class="container statement-inner">
+          <p class="statement-text" data-word-reveal>Cada chip, cada GB de RAM e cada detalhe fechado para o seu ritmo de trabalho — sem pagar por sobra.</p>
+        </div>
+      </section>
 
       <!-- =========================================================
            SEÇÃO 2: LINHA APPLE 2026 (BENTO DE CATEGORIAS — REF 1)
@@ -120,7 +216,7 @@
 
             <!-- Cartão 2 (Alto centro): MacBook & Mac mini -->
             <button type="button" class="cat-card cat-tall cat-mac" data-category="mac" role="listitem">
-              <img src="./assets/home/cat-mac.jpg" alt="MacBook e Mac mini" class="cat-bg" loading="lazy" />
+              <img src="./assets/home/hero-macbook.png" alt="MacBook Pro Space Black" class="cat-bg cat-bg-cutout cat-bg-mac" loading="lazy" />
               <div class="cat-scrim"></div>
               <div class="cat-top">
                 <div class="cat-label-wrap">
@@ -139,7 +235,7 @@
             <!-- Coluna direita empilhada: AirPods + Acessórios -->
             <div class="cat-stack">
               <button type="button" class="cat-card cat-short cat-airpods" data-category="airpods" role="listitem">
-                <img src="./assets/home/cat-airpods.jpg" alt="AirPods Pro e AirPods Max" class="cat-bg" loading="lazy" />
+                <img src="./assets/home/cat-airpods.png" alt="AirPods Max" class="cat-bg cat-bg-cutout cat-bg-airpods" loading="lazy" />
                 <div class="cat-scrim"></div>
                 <div class="cat-top">
                   <div class="cat-label-wrap">
@@ -153,7 +249,7 @@
               </button>
 
               <button type="button" class="cat-card cat-short cat-acessorios" data-category="acessorios" role="listitem">
-                <img src="./assets/home/cat-acessorios.jpg" alt="Acessórios Apple MagSafe e Magic" class="cat-bg" loading="lazy" />
+                <img src="./assets/home/cat-acessorios.png" alt="Acessórios Apple Magic Mouse" class="cat-bg cat-bg-cutout cat-bg-acessorios" loading="lazy" />
                 <div class="cat-scrim"></div>
                 <div class="cat-top">
                   <div class="cat-label-wrap">
@@ -386,6 +482,26 @@
           </div>
         </div>
       </section>
+
+      <!-- Faixa contínua de diferenciais (marquee estilo ZeroHub em dark emerald) -->
+      <div class="gt-marquee" aria-hidden="true">
+        <div class="gt-mq-track">
+          <span>Garantia oficial Apple 1 ano</span>
+          <span>Lacrado na caixa original</span>
+          <span>Sem pagar por sobra</span>
+          <span>Configuração sob medida</span>
+          <span>Retirada em Araruama</span>
+          <span>Envio segurado</span>
+          <span>5,0 ★ no Google</span>
+          <span>Garantia oficial Apple 1 ano</span>
+          <span>Lacrado na caixa original</span>
+          <span>Sem pagar por sobra</span>
+          <span>Configuração sob medida</span>
+          <span>Retirada em Araruama</span>
+          <span>Envio segurado</span>
+          <span>5,0 ★ no Google</span>
+        </div>
+      </div>
 
       <!-- =========================================================
            CTA FINAL EM VIDRO FOSCO

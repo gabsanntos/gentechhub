@@ -2,7 +2,11 @@
   "use strict";
 
   var WHATSAPP = "5522996189952";
+  document.documentElement.classList.add("js");
+
   var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hoverable = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var mobileQ = window.matchMedia && window.matchMedia("(max-width: 720px)");
 
   function clamp(v, min, max) {
     return v < min ? min : v > max ? max : v;
@@ -12,30 +16,328 @@
     return a + (b - a) * t;
   }
 
-  function easeOutCubic(t) {
-    return 1 - Math.pow(1 - t, 3);
-  }
-
-  function easeInOutCubic(t) {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  }
-
   function smoothstep(edge0, edge1, x) {
     var t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
     return t * t * (3 - 2 * t);
   }
 
   /* =========================================================
-     1. DINÂMICAS DE SCROLL NO SITE TODO (HERO + PARALLAX + PROGRESSO)
+     1. HERO INTERATIVA (ZEROHUB × GENTECH)
      ========================================================= */
-  var scrollProgressEl = document.getElementById("scrollProgress");
-  var heroSection = document.getElementById("heroSection");
-  var heroMedia = document.getElementById("heroMedia");
-  var heroDarkenVeil = document.getElementById("heroDarkenVeil");
-  var heroCopy = document.getElementById("heroCopy");
-  var heroScrollHint = document.getElementById("heroScrollHint");
+  var hero = document.getElementById("inicio");
+  var word = document.getElementById("heroWord");
+  var grid = document.getElementById("heroGrid");
   var siteNav = document.getElementById("siteNav");
+  var scrollProgressEl = document.getElementById("scrollProgress");
 
+  var heroVisible = true;
+  var tabHidden = false;
+  var cursorAnims = [];
+
+  function syncHeroActive() {
+    var active = heroVisible && !tabHidden;
+    cursorAnims.forEach(function (a) {
+      try {
+        if (active) a.play();
+        else a.pause();
+      } catch (e) {}
+    });
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    tabHidden = document.hidden;
+    document.documentElement.classList.toggle("tab-hidden", tabHidden);
+    syncHeroActive();
+  });
+
+  /* 1A. Grade interativa com células acendendo em verde esmeralda */
+  var cw = 96;
+  var ch = 96;
+  var gridRect = null;
+
+  function updateGridSize(w, h) {
+    if (!grid || !w || !h) return;
+    var base = mobileQ && mobileQ.matches ? 64 : 96;
+    cw = w / Math.max(1, Math.round(w / base));
+    ch = h / Math.max(1, Math.round(h / base));
+    grid.style.setProperty("--cw", cw.toFixed(2) + "px");
+    grid.style.setProperty("--ch", ch.toFixed(2) + "px");
+    gridRect = null;
+  }
+
+  if (hero && grid && hoverable && !prefersReducedMotion) {
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(function (entries) {
+        var cr = entries[0].contentRect;
+        updateGridSize(cr.width, cr.height);
+      }).observe(grid);
+    }
+
+    var pool = [];
+    var nextLit = 0;
+    var lastCell = null;
+    var mx = 0;
+    var my = 0;
+    var moveQueued = false;
+
+    for (var i = 0; i < 12; i++) {
+      var cell = document.createElement("div");
+      cell.className = "lit";
+      grid.appendChild(cell);
+      pool.push(cell);
+    }
+
+    hero.addEventListener("mousemove", function (e) {
+      mx = e.clientX;
+      my = e.clientY;
+      if (moveQueued) return;
+      moveQueued = true;
+      requestAnimationFrame(function () {
+        moveQueued = false;
+        if (!gridRect) gridRect = grid.getBoundingClientRect();
+        if (my < gridRect.top || my > gridRect.bottom) return;
+        var c = Math.floor((mx - gridRect.left) / cw);
+        var rw = Math.floor((my - gridRect.top) / ch);
+        var key = c + ":" + rw;
+        if (key === lastCell) return;
+        lastCell = key;
+        var el = pool[nextLit];
+        nextLit = (nextLit + 1) % pool.length;
+        el.style.transform = "translate3d(" + (c * cw) + "px," + (rw * ch) + "px,0)";
+        if (el.animate) {
+          el.animate(
+            [{ opacity: 1 }, { opacity: 1, offset: 0.4 }, { opacity: 0 }],
+            { duration: 680, easing: "cubic-bezier(0.23,1,0.32,1)", fill: "forwards" }
+          );
+        }
+      });
+    }, { passive: true });
+
+    hero.addEventListener("mouseleave", function () {
+      lastCell = null;
+    });
+  }
+
+  /* 1B. Cursores multiplayer animados na GPU (WAAPI) */
+  var PATHS = [
+    [[0, 0], [140, -90], [-100, -45], [180, 70], [-70, 95], [50, 20], [0, 0]],
+    [[0, 0], [120, -100], [190, 50], [85, 145], [-30, 80], [70, -30], [0, 0]],
+    [[0, 0], [-160, -100], [-220, 50], [-95, 125], [60, 100], [105, -45], [0, 0]],
+    [[0, 0], [150, 65], [230, -55], [115, -145], [-45, -95], [-18, 45], [0, 0]],
+    [[0, 0], [-115, -120], [70, -175], [190, -85], [210, 30], [85, -18], [0, 0]]
+  ];
+
+  function startCursors() {
+    if (!hero) return;
+    var w = hero.clientWidth || 1280;
+    var isMob = mobileQ && mobileQ.matches;
+    var k = Math.min(1, w / 1400) * (isMob ? 0.38 : 1);
+
+    Array.prototype.forEach.call(hero.querySelectorAll(".cur"), function (cur, idx) {
+      if (isMob && cur.classList.contains("hide-m")) return;
+      if (prefersReducedMotion) {
+        cur.classList.add("vis");
+        return;
+      }
+
+      var base = PATHS[parseInt(cur.getAttribute("data-path"), 10) || 0] || PATHS[0];
+      var ox = (parseFloat(cur.getAttribute("data-ox")) || 0) * 1.9;
+      var oy = (parseFloat(cur.getAttribute("data-oy")) || 0) * 1.9;
+      var delay = parseInt(cur.getAttribute("data-delay"), 10) || 0;
+      var frames = base.map(function (pt) {
+        return { transform: "translate3d(" + (pt[0] * k).toFixed(1) + "px," + (pt[1] * k).toFixed(1) + "px,0)" };
+      });
+
+      setTimeout(function () {
+        cur.classList.add("vis");
+        if (!cur.animate) return;
+        var entry = cur.animate(
+          [{ transform: "translate3d(" + ox + "px," + oy + "px,0)" }, frames[0]],
+          { duration: 760, easing: "cubic-bezier(0.23,1,0.32,1)", fill: "forwards" }
+        );
+        entry.onfinish = function () {
+          var loop = cur.animate(frames, {
+            duration: 13500 + idx * 1450,
+            iterations: Infinity,
+            easing: "ease-in-out"
+          });
+          cursorAnims.push(loop);
+          if (!heroVisible || tabHidden) loop.pause();
+        };
+
+        setInterval(function () {
+          if (!heroVisible || tabHidden) return;
+          cur.classList.add("click");
+          setTimeout(function () {
+            cur.classList.remove("click");
+          }, 260);
+        }, 4400 + idx * 950);
+      }, delay);
+    });
+  }
+
+  /* 1C. Arraste suave do título central com amortecimento nas bordas */
+  function enableDrag() {
+    if (!hoverable || prefersReducedMotion || !word || !hero) return;
+    word.classList.add("can-drag");
+    var dx = 0;
+    var dy = 0;
+    var dragging = false;
+    var sx = 0;
+    var sy = 0;
+    var bx = 0;
+    var by = 0;
+    var lim = null;
+    var pid = null;
+
+    word.addEventListener("pointerdown", function (e) {
+      if (dragging) return;
+      dragging = true;
+      pid = e.pointerId;
+      e.preventDefault();
+      if (word.setPointerCapture) word.setPointerCapture(pid);
+      word.classList.add("drag");
+      sx = e.clientX;
+      sy = e.clientY;
+      bx = dx;
+      by = dy;
+      var hr = hero.getBoundingClientRect();
+      var wr = word.getBoundingClientRect();
+      lim = {
+        l: hr.left - wr.left + dx + 20,
+        r: hr.right - wr.right + dx - 20,
+        t: hr.top + 86 - wr.top + dy,
+        b: hr.bottom - wr.bottom + dy - 20
+      };
+    });
+
+    word.addEventListener("pointermove", function (e) {
+      if (!dragging || e.pointerId !== pid) return;
+      var rawX = bx + (e.clientX - sx);
+      var rawY = by + (e.clientY - sy);
+      dx = rawX < lim.l ? lim.l + (rawX - lim.l) * 0.2 : (rawX > lim.r ? lim.r + (rawX - lim.r) * 0.2 : rawX);
+      dy = rawY < lim.t ? lim.t + (rawY - lim.t) * 0.2 : (rawY > lim.b ? lim.b + (rawY - lim.b) * 0.2 : rawY);
+      word.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0)";
+    });
+
+    function endDrag(e) {
+      if (!dragging || (e && e.pointerId !== pid)) return;
+      dragging = false;
+      word.classList.remove("drag");
+      dx = clamp(dx, lim.l, lim.r);
+      dy = clamp(dy, lim.t, lim.b);
+      word.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0)";
+    }
+
+    word.addEventListener("pointerup", endDrag);
+    word.addEventListener("pointercancel", endDrag);
+  }
+
+  /* 1D. Janela de ficha técnica e balões digitando ao vivo */
+  var CODE = [
+    "rotina: vídeo 4K + código",
+    'modelo: MacBook Pro 14" M5',
+    "memória: 24GB RAM · 1TB SSD",
+    "garantia: Apple oficial 1 ano"
+  ].join("\n");
+  var codeEl = document.getElementById("typeCode");
+
+  function esc(t) {
+    return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function renderCode(n) {
+    if (!codeEl) return;
+    codeEl.innerHTML = CODE.slice(0, n).split("\n").map(function (line) {
+      var k = line.indexOf(": ");
+      return k < 0 ? esc(line) : esc(line.slice(0, k + 2)) + "<b>" + esc(line.slice(k + 2)) + "</b>";
+    }).join("\n") + '<span class="tc"></span>';
+  }
+
+  function startTyping() {
+    if (!codeEl || prefersReducedMotion || (mobileQ && mobileQ.matches)) return;
+    var n = 0;
+    var del = false;
+    (function tick() {
+      if (!heroVisible || tabHidden) return setTimeout(tick, 600);
+      if (!del) {
+        n++;
+        renderCode(n);
+        if (n >= CODE.length) {
+          del = true;
+          return setTimeout(tick, 3200);
+        }
+        setTimeout(tick, 42 + Math.random() * 26);
+      } else {
+        n--;
+        renderCode(n);
+        if (n <= 0) {
+          del = false;
+          return setTimeout(tick, 800);
+        }
+        setTimeout(tick, 18);
+      }
+    })();
+  }
+
+  var DOTS = '<span class="dots"><i></i><i></i><i></i></span>';
+  var typers = hero ? Array.prototype.map.call(hero.querySelectorAll("[data-type]"), function (p) {
+    var msgs = (p.getAttribute("data-cycle") || p.textContent).split("|");
+    if (!prefersReducedMotion) p.innerHTML = DOTS;
+    return { p: p, msgs: msgs };
+  }) : [];
+
+  function startComments() {
+    if (prefersReducedMotion) return;
+    typers.forEach(function (tp, n) {
+      var k = 0;
+      function show() {
+        if (!heroVisible || tabHidden) return setTimeout(show, 800);
+        tp.p.innerHTML = '<span class="msg-in">' + tp.msgs[k] + "</span>";
+        if (tp.msgs.length > 1) {
+          setTimeout(function () {
+            if (!heroVisible || tabHidden) return setTimeout(show, 800);
+            tp.p.innerHTML = DOTS;
+            k = (k + 1) % tp.msgs.length;
+            setTimeout(show, 1050);
+          }, 3600);
+        }
+      }
+      setTimeout(show, 650 + n * 420);
+    });
+  }
+
+  /* =========================================================
+     2. REVELAÇÃO PALAVRA POR PALAVRA + DINÂMICAS DE SCROLL NO SITE TODO
+     ========================================================= */
+  function splitWords(el) {
+    var out = [];
+    Array.prototype.slice.call(el.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+            return;
+          }
+          var s = document.createElement("span");
+          s.className = "w";
+          s.textContent = part;
+          frag.appendChild(s);
+          out.push(s);
+        });
+        n.parentNode.replaceChild(frag, n);
+      }
+    });
+    return out;
+  }
+
+  var wordReveals = prefersReducedMotion ? [] : Array.prototype.map.call(document.querySelectorAll("[data-word-reveal]"), function (el) {
+    return { el: el, words: splitWords(el) };
+  });
+
+  var heroParallaxEls = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
   var catBgs = Array.prototype.slice.call(document.querySelectorAll(".cat-bg"));
   var diffMascot = document.querySelector(".diff-mascot");
   var diffShowcase = document.querySelector(".diff-showcase");
@@ -43,75 +345,94 @@
   var ctaBox = document.querySelector(".cta-box");
   var ctaGlow = document.querySelector(".cta-glow");
 
-  var targetHeroP = 0;
-  var smoothHeroP = 0;
-  var rafRunning = false;
+  var scrollRaf = null;
 
-  function computeHeroProgress() {
-    if (!heroSection) return 0;
-    var h = Math.max(1, heroSection.offsetHeight);
-    var p = clamp(window.scrollY / (h * 0.88), 0, 1);
-    if (siteNav) {
-      siteNav.classList.toggle("is-dark", p > 0.32);
-    }
-    return p;
-  }
+  function onScrollFrame() {
+    scrollRaf = null;
+    gridRect = null;
 
-  function updateGlobalScrollDynamics() {
     var vh = window.innerHeight || 1;
+    var sy = window.scrollY;
     var maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-    var pageP = clamp(window.scrollY / maxScroll, 0, 1);
+    var pageP = clamp(sy / maxScroll, 0, 1);
 
-    // 1) Barra de progresso esmeralda no topo
+    if (siteNav) {
+      siteNav.classList.toggle("is-dark", sy > 48);
+    }
+
     if (scrollProgressEl) {
       scrollProgressEl.style.transform = "scaleX(" + pageP.toFixed(4) + ")";
     }
 
     if (prefersReducedMotion) return;
 
-    // 2) Parallax sutil nas fotos internas dos 4 cartões Linha Apple 2026
+    // 1) Parallax vertical nas peças e produtos Apple flutuantes da hero ao rolar
+    if (heroVisible && hero) {
+      var heroP = clamp(sy / Math.max(1, hero.offsetHeight), 0, 1.2);
+      for (var h = 0; h < heroParallaxEls.length; h++) {
+        var el = heroParallaxEls[h];
+        var spd = parseFloat(el.getAttribute("data-parallax")) || 0.15;
+        var dy = -heroP * 180 * spd;
+        // Preserva translateX(-50%) no #hc2 mobile
+        if (el.id === "hc2" && mobileQ && mobileQ.matches) {
+          el.style.transform = "translate3d(-50%, " + dy.toFixed(1) + "px, 0)";
+        } else {
+          el.style.transform = "translate3d(0, " + dy.toFixed(1) + "px, 0)";
+        }
+      }
+    }
+
+    // 2) Revelação palavra por palavra no Statement
+    for (var r = 0; r < wordReveals.length; r++) {
+      var vr = wordReveals[r];
+      var rect = vr.el.getBoundingClientRect();
+      var wp = clamp((vh * 0.88 - rect.top) / (vh * 0.52), 0, 1);
+      var count = vr.words.length;
+      for (var wi = 0; wi < count; wi++) {
+        vr.words[wi].classList.toggle("on", wp > (wi + 0.3) / count);
+      }
+    }
+
+    // 3) Parallax nas fotos dos 4 cartões Linha Apple 2026
     for (var i = 0; i < catBgs.length; i++) {
       var card = catBgs[i].parentElement;
       if (!card) continue;
-      var r = card.getBoundingClientRect();
-      if (r.bottom < -80 || r.top > vh + 80) continue;
-      var norm = clamp((r.top + r.height * 0.5) / vh, 0, 1); // 0 topo .. 1 base
+      var cr = card.getBoundingClientRect();
+      if (cr.bottom < -80 || cr.top > vh + 80) continue;
+      var norm = clamp((cr.top + cr.height * 0.5) / vh, 0, 1);
       var shift = (norm - 0.5) * -28;
       catBgs[i].style.transform = "translate3d(0, " + shift.toFixed(1) + "px, 0) scale(1.07)";
     }
 
-    // 3) Profundidade suave no showcase e selo do Diferencial
+    // 4) Profundidade no Diferencial
     if (diffShowcase) {
       var dr = diffShowcase.getBoundingClientRect();
       if (dr.bottom > -60 && dr.top < vh + 60) {
         var dn = clamp((dr.top + dr.height * 0.5) / vh, 0, 1);
-        var dShift = (dn - 0.5) * 18;
-        diffShowcase.style.transform = "translate3d(0, " + dShift.toFixed(1) + "px, 0)";
+        diffShowcase.style.transform = "translate3d(0, " + ((dn - 0.5) * 18).toFixed(1) + "px, 0)";
         if (diffMascot) {
           diffMascot.style.transform = "translate3d(0, " + ((dn - 0.5) * -22).toFixed(1) + "px, 0)";
         }
       }
     }
 
-    // 4) Elevação sutil do cartão central em Como Funciona (desktop)
+    // 5) Elevação sutil do cartão central em Como Funciona (desktop)
     if (procCenterCard && window.innerWidth > 980) {
       var pr = procCenterCard.getBoundingClientRect();
       if (pr.bottom > -60 && pr.top < vh + 60) {
         var pn = clamp((pr.top + pr.height * 0.5) / vh, 0, 1);
-        var pShift = (pn - 0.5) * -18;
-        procCenterCard.style.transform = "translate3d(0, " + pShift.toFixed(1) + "px, 0)";
+        procCenterCard.style.transform = "translate3d(0, " + ((pn - 0.5) * -18).toFixed(1) + "px, 0)";
       }
     } else if (procCenterCard) {
       procCenterCard.style.transform = "";
     }
 
-    // 5) Expansão e brilho suave no CTA final ao entrar na tela
+    // 6) Expansão suave do CTA final
     if (ctaBox) {
-      var cr = ctaBox.getBoundingClientRect();
-      if (cr.top < vh + 60) {
-        var enter = smoothstep(vh + 40, vh * 0.45, cr.top);
-        var sc = lerp(0.955, 1.0, enter);
-        ctaBox.style.transform = "scale(" + sc.toFixed(4) + ")";
+      var ctr = ctaBox.getBoundingClientRect();
+      if (ctr.top < vh + 60) {
+        var enter = smoothstep(vh + 40, vh * 0.45, ctr.top);
+        ctaBox.style.transform = "scale(" + lerp(0.955, 1.0, enter).toFixed(4) + ")";
         if (ctaGlow) {
           ctaGlow.style.opacity = lerp(0.35, 1.0, enter).toFixed(3);
         }
@@ -119,73 +440,28 @@
     }
   }
 
-  function applyHeroFrame(p) {
-    if (heroMedia) {
-      var scale = lerp(1.0, 1.11, p);
-      var shiftY = p * 74;
-      var bright = lerp(1.0, 0.24, smoothstep(0.08, 0.96, p));
-      var sat = lerp(1.0, 0.72, p);
-      heroMedia.style.transform = "translate3d(0, " + shiftY.toFixed(1) + "px, 0) scale(" + scale.toFixed(4) + ")";
-      heroMedia.style.filter = "brightness(" + bright.toFixed(3) + ") saturate(" + sat.toFixed(3) + ")";
-    }
-
-    if (heroDarkenVeil) {
-      var veil = Math.pow(smoothstep(0.05, 0.96, p), 1.05);
-      heroDarkenVeil.style.opacity = veil.toFixed(3);
-    }
-
-    if (heroCopy) {
-      var copyFade = 1 - smoothstep(0.06, 0.58, p);
-      var copyY = -p * 44;
-      heroCopy.style.opacity = copyFade.toFixed(3);
-      heroCopy.style.transform = "translate3d(-50%, " + copyY.toFixed(1) + "px, 0)";
-    }
-
-    if (heroScrollHint) {
-      heroScrollHint.style.opacity = (1 - smoothstep(0.02, 0.28, p)).toFixed(3);
+  function scheduleScroll() {
+    if (!scrollRaf) {
+      scrollRaf = requestAnimationFrame(onScrollFrame);
     }
   }
 
-  function animateScroll() {
-    updateGlobalScrollDynamics();
-    var diff = targetHeroP - smoothHeroP;
-    if (prefersReducedMotion || Math.abs(diff) < 0.001) {
-      smoothHeroP = targetHeroP;
-      applyHeroFrame(smoothHeroP);
-      rafRunning = false;
-      return;
-    }
-    smoothHeroP += diff * 0.16;
-    applyHeroFrame(smoothHeroP);
-    requestAnimationFrame(animateScroll);
-  }
+  window.addEventListener("scroll", scheduleScroll, { passive: true });
+  window.addEventListener("resize", scheduleScroll, { passive: true });
 
-  function onScrollChange() {
-    targetHeroP = computeHeroProgress();
-    if (!rafRunning) {
-      rafRunning = true;
-      requestAnimationFrame(animateScroll);
-    }
-  }
-
-  window.addEventListener("scroll", onScrollChange, { passive: true });
-  window.addEventListener("resize", onScrollChange, { passive: true });
-
-  // Efeito de brilho radial esmeralda + inclinação 3D sutil acompanhando o ponteiro nos cartões
-  if (!prefersReducedMotion && window.matchMedia && window.matchMedia("(hover: hover)").matches) {
+  // Brilho radial esmeralda acompanhando o cursor nos cartões
+  if (!prefersReducedMotion && hoverable) {
     document.querySelectorAll(".cat-card, .proc-card").forEach(function (card) {
       card.addEventListener("pointermove", function (e) {
         var rect = card.getBoundingClientRect();
-        var x = e.clientX - rect.left;
-        var y = e.clientY - rect.top;
-        card.style.setProperty("--mx", x.toFixed(0) + "px");
-        card.style.setProperty("--my", y.toFixed(0) + "px");
+        card.style.setProperty("--mx", (e.clientX - rect.left).toFixed(0) + "px");
+        card.style.setProperty("--my", (e.clientY - rect.top).toFixed(0) + "px");
       });
     });
   }
 
   /* =========================================================
-     4. LINHA APPLE 2026 — MODAL DE PRODUTOS POR CATEGORIA
+     3. LINHA APPLE 2026 — MODAL DE PRODUTOS POR CATEGORIA
      ========================================================= */
   var CATEGORIES = {
     iphone: {
@@ -232,10 +508,10 @@
           msg: "Olá! Quero cotar o MacBook Air M5 por encomenda na GenTech."
         },
         {
-          badge: "Pro 14\" equilibrado",
+          badge: 'Pro 14" equilibrado',
           name: 'MacBook Pro M5 (14")',
           specs: "16GB ou 24GB RAM · 512GB ou 1TB SSD · Tela Liquid Retina XDR, cooler ativo e portas completas.",
-          msg: "Olá! Quero cotar o MacBook Pro 14\" M5 por encomenda na GenTech."
+          msg: 'Olá! Quero cotar o MacBook Pro 14" M5 por encomenda na GenTech.'
         },
         {
           badge: "4K, 3D, CAD e IA",
@@ -331,28 +607,28 @@
       var waUrl = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(p.msg);
       return (
         '<div class="prod-item">' +
-          '<div>' +
-            '<span class="prod-badge">' + p.badge + '</span>' +
-            '<h4 class="prod-name">' + p.name + '</h4>' +
-            '<p class="prod-specs">' + p.specs + '</p>' +
-          '</div>' +
+          "<div>" +
+            '<span class="prod-badge">' + p.badge + "</span>" +
+            '<h4 class="prod-name">' + p.name + "</h4>" +
+            '<p class="prod-specs">' + p.specs + "</p>" +
+          "</div>" +
           '<a class="prod-cta" href="' + waUrl + '" target="_blank" rel="noopener">' +
-            '<span>Pedir orçamento no WhatsApp</span>' +
+            "<span>Pedir orçamento no WhatsApp</span>" +
             '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>' +
-          '</a>' +
-        '</div>'
+          "</a>" +
+        "</div>"
       );
     }).join("");
 
     if (data.banner) {
       modalExtra.innerHTML =
         '<div class="modal-banner">' +
-          '<div>' +
-            '<strong>' + data.banner.title + '</strong>' +
-            '<span>' + data.banner.sub + '</span>' +
-          '</div>' +
-          '<a href="' + data.banner.href + '">' + data.banner.cta + ' →</a>' +
-        '</div>';
+          "<div>" +
+            "<strong>" + data.banner.title + "</strong>" +
+            "<span>" + data.banner.sub + "</span>" +
+          "</div>" +
+          '<a href="' + data.banner.href + '">' + data.banner.cta + " →</a>" +
+        "</div>";
     } else {
       modalExtra.innerHTML = "";
     }
@@ -394,7 +670,7 @@
   });
 
   /* =========================================================
-     5. DIFERENCIAL — ABAS INTERATIVAS (REF 2)
+     4. DIFERENCIAL — ABAS INTERATIVAS (REF 2)
      ========================================================= */
   var CASES = {
     editor: {
@@ -455,32 +731,57 @@
   });
 
   /* =========================================================
-     6. REVEAL SUAVE DAS SEÇÕES NO SCROLL
+     5. OBSERVERS + START SUAVE
      ========================================================= */
-  if ("IntersectionObserver" in window && !prefersReducedMotion) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
+  if ("IntersectionObserver" in window) {
+    var scopeObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        e.target.classList.toggle("in-view", e.isIntersecting);
+        if (e.target === hero) {
+          heroVisible = e.isIntersecting;
+          syncHeroActive();
         }
       });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(".reveal").forEach(function (el) {
-      io.observe(el);
+    }, { rootMargin: "80px 0px" });
+    document.querySelectorAll(".anim-scope").forEach(function (el) {
+      scopeObs.observe(el);
     });
+
+    if (!prefersReducedMotion) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".reveal").forEach(function (el) {
+        io.observe(el);
+      });
+    } else {
+      document.querySelectorAll(".reveal").forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+    }
   } else {
     document.querySelectorAll(".reveal").forEach(function (el) {
       el.classList.add("is-visible");
     });
   }
 
-  /* =========================================================
-     INICIALIZAÇÃO
-     ========================================================= */
-  targetHeroP = computeHeroProgress();
-  smoothHeroP = targetHeroP;
-  applyHeroFrame(smoothHeroP);
-  updateGlobalScrollDynamics();
+  requestAnimationFrame(function () {
+    if (hero) {
+      hero.classList.add("ready");
+      setTimeout(function () {
+        hero.classList.add("started");
+        enableDrag();
+        startCursors();
+        startComments();
+        setTimeout(startTyping, 900);
+      }, 60);
+    }
+    onScrollFrame();
+  });
 })();
