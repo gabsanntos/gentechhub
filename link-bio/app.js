@@ -53,4 +53,23 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeModal();
   });
+
+  // Pausa vídeo da capa quando sai da tela ou quando a aba fica em segundo plano
+  var coverVideo = document.querySelector(".feature-media-video video");
+  if (coverVideo && "IntersectionObserver" in window) {
+    var videoVisible = true;
+    var syncVideo = function () {
+      if (videoVisible && !document.hidden) {
+        var p = coverVideo.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        coverVideo.pause();
+      }
+    };
+    new IntersectionObserver(function (entries) {
+      videoVisible = entries[0].isIntersecting;
+      syncVideo();
+    }, { rootMargin: "80px 0px" }).observe(coverVideo);
+    document.addEventListener("visibilitychange", syncVideo);
+  }
 })();

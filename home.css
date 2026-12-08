@@ -863,6 +863,19 @@ html.tab-hidden * {
   padding: clamp(60px, 7.2vw, 104px) 0;
 }
 
+.section-diff,
+.section-process,
+.section-clients,
+.section-cta {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 180px;
+}
+
 .section-lineup {
   padding-top: clamp(24px, 3.5vw, 48px);
 }
@@ -1926,7 +1939,9 @@ html.tab-hidden * {
   will-change: transform;
 }
 
-.clients-rail:hover .clients-track {
+.clients-rail:hover .clients-track,
+.clients-rail:active .clients-track,
+.clients-rail.is-paused .clients-track {
   animation-play-state: paused;
 }
 
@@ -2056,6 +2071,7 @@ html.tab-hidden * {
 
 .footer-logo {
   height: 22px;
+  width: auto;
   margin-bottom: 10px;
 }
 
@@ -2278,14 +2294,43 @@ html.tab-hidden * {
    ========================================================= */
 @media (max-width: 1120px) {
   .hide-t { display: none !important; }
-  #hcode { right: 3%; bottom: 6%; width: 224px; }
-  #hc1 { right: 4%; top: 28%; }
-  .prod-macbook { left: -2%; width: 230px; }
-  .prod-macmini { right: 2%; width: 175px; }
+  #hcode { right: 3%; bottom: 5%; width: 224px; }
+  #hc1 { right: 3%; top: 30%; }
+  .prod-iphone { left: 3%; width: 116px; }
+  .prod-macbook { left: 1%; width: 220px; }
+  .prod-airpods { right: 4%; width: 108px; }
+  .prod-macmini { right: 3%; width: 136px; }
 }
 
 @media (max-width: 980px) {
   .nav-links { display: none; }
+
+  /* Tablet: libera espaço em volta do título e mantém os 4 produtos Apple + 2 widgets limpos */
+  #hc1,
+  #hcode {
+    display: none !important;
+  }
+
+  #htg {
+    left: 0;
+    right: 0;
+    top: 12.5%;
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+  #hc2 {
+    left: 0;
+    right: 0;
+    bottom: 4%;
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+  .prod-iphone { left: 4%; top: 13%; width: 104px; }
+  .prod-airpods { right: 5%; top: 14%; width: 98px; }
+  .prod-macbook { left: 3%; top: auto; bottom: 13%; width: 205px; }
+  .prod-macmini { right: 5%; top: auto; bottom: 14%; width: 118px; }
 
   .bento-categories {
     grid-template-columns: 1fr 1fr;
@@ -2317,9 +2362,21 @@ html.tab-hidden * {
     width: calc(100% - 28px);
   }
 
+  /* Reduz custo de GPU do blur em telas móveis mantendo o efeito vidro fosco */
+  .nav-inner,
+  .gt-comment,
+  .diff-showcase,
+  .mini-win,
+  .cta-box,
+  .clients-rating,
+  .btn-glass {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
   .hero {
     height: 94svh;
-    min-height: 620px;
+    min-height: 610px;
   }
 
   .hero-grid {
@@ -2331,7 +2388,7 @@ html.tab-hidden * {
   }
 
   .hero-title {
-    font-size: clamp(2.25rem, 11vw, 3.1rem);
+    font-size: clamp(2.2rem, 10.6vw, 3.05rem);
   }
 
   .hero-sub {
@@ -2362,41 +2419,42 @@ html.tab-hidden * {
     left: auto;
     right: -2%;
     top: 13%;
-    width: 168px;
+    bottom: auto;
+    width: 164px;
   }
 
   .prod-airpods {
     right: auto;
     left: 5%;
     top: auto;
-    bottom: 12%;
-    width: 78px;
+    bottom: 12.5%;
+    width: 76px;
   }
 
   .prod-macmini {
     right: 6%;
     top: auto;
-    bottom: 11%;
-    width: 88px;
+    bottom: 11.5%;
+    width: 86px;
   }
 
   /* Widgets dinâmicos compactos no mobile */
   #htg {
-    left: 50%;
-    top: 11.5%;
-    transform: translateX(-50%);
     display: none;
   }
 
   #hc2 {
-    left: 50%;
+    left: 0;
+    right: 0;
     bottom: 2.5%;
-    transform: translateX(-50%);
+    width: fit-content;
+    margin-inline: auto;
   }
 
   #hc2 .gt-comment {
     min-width: 0;
-    max-width: 268px;
+    max-width: calc(100vw - 36px);
+    width: max-content;
     padding: 9px 12px 9px 10px;
   }
 
@@ -2476,6 +2534,20 @@ html.tab-hidden * {
     padding: 18px;
   }
 
+  .diff-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .diff-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .diff-tab {
+    white-space: nowrap;
+  }
+
   .diff-card {
     padding: 18px;
   }
@@ -2483,6 +2555,10 @@ html.tab-hidden * {
   .diff-result-note,
   .diff-tags {
     margin-left: 0;
+  }
+
+  .clients-head {
+    align-items: flex-start;
   }
 
   .client-card {
@@ -2512,6 +2588,74 @@ html.tab-hidden * {
   .modal-banner {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* Celulares mais estreitos (ex: 360px) */
+@media (max-width: 380px) {
+  .container {
+    width: calc(100% - 22px);
+  }
+
+  .nav-inner {
+    gap: 8px;
+    padding: 7px 9px 7px 12px;
+  }
+
+  .nav-ghost {
+    padding: 6px 9px;
+    font-size: 0.74rem;
+  }
+
+  .nav-cta {
+    padding: 6px 10px;
+    font-size: 0.74rem;
+  }
+
+  .hero {
+    min-height: 580px;
+  }
+
+  .hero-title {
+    font-size: 2.05rem;
+  }
+
+  .hero-sub {
+    font-size: 0.86rem;
+    max-width: 280px;
+  }
+
+  .hero-ctas .btn-emerald,
+  .hero-ctas .btn-glass {
+    padding: 10px 14px;
+    font-size: 0.81rem;
+  }
+
+  .prod-iphone { width: 68px; top: 11%; }
+  .prod-macbook { width: 142px; top: 12.5%; }
+  .prod-airpods { width: 66px; bottom: 13%; }
+  .prod-macmini { width: 74px; bottom: 12%; }
+
+  #cs { top: 27% !important; }
+  #ca { left: 56% !important; top: 72% !important; }
+
+  .cat-card {
+    padding: 20px;
+  }
+
+  .diff-tab {
+    padding: 6px 11px;
+    font-size: 0.76rem;
+  }
+
+  .mt-head,
+  .mt-row {
+    font-size: 0.65rem;
+    padding: 4px 6px;
+  }
+
+  .client-card {
+    width: 192px;
   }
 }
 

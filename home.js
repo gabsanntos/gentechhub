@@ -350,6 +350,11 @@
   });
 
   var heroParallaxEls = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+  var statementSection = document.getElementById("statement");
+  var lineupSection = document.getElementById("linha-apple");
+  var diffSection = document.getElementById("diferencial");
+  var processSection = document.getElementById("como-funciona");
+  var ctaSection = document.querySelector(".section-cta");
   var catBgs = Array.prototype.slice.call(document.querySelectorAll(".cat-bg"));
   var diffMascot = document.querySelector(".diff-mascot");
   var diffShowcase = document.querySelector(".diff-showcase");
@@ -357,16 +362,41 @@
   var ctaBox = document.querySelector(".cta-box");
   var ctaGlow = document.querySelector(".cta-glow");
 
+  // Flags atualizadas via IntersectionObserver para evitar leituras de layout fora da tela
+  var inViewFlags = {
+    statement: true,
+    lineup: true,
+    diff: false,
+    proc: false,
+    cta: false
+  };
+
+  var cachedVh = window.innerHeight || 1;
+  var cachedVw = window.innerWidth || 1280;
+  var cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - cachedVh);
+  var cachedHeroH = hero ? Math.max(1, hero.offsetHeight) : 1;
+
+  function refreshMetrics() {
+    cachedVh = window.innerHeight || 1;
+    cachedVw = window.innerWidth || 1280;
+    cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - cachedVh);
+    if (hero) cachedHeroH = Math.max(1, hero.offsetHeight);
+    gridRect = null;
+  }
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(refreshMetrics).observe(document.documentElement);
+  }
+
   var scrollRaf = null;
 
   function onScrollFrame() {
     scrollRaf = null;
     gridRect = null;
 
-    var vh = window.innerHeight || 1;
+    var vh = cachedVh;
     var sy = window.scrollY;
-    var maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-    var pageP = clamp(sy / maxScroll, 0, 1);
+    var pageP = clamp(sy / cachedMaxScroll, 0, 1);
 
     if (siteNav) {
       siteNav.classList.toggle("is-dark", sy > 48);
@@ -380,44 +410,43 @@
 
     // 1) Parallax vertical nas peças e produtos Apple flutuantes da hero ao rolar
     if (heroVisible && hero) {
-      var heroP = clamp(sy / Math.max(1, hero.offsetHeight), 0, 1.2);
+      var heroP = clamp(sy / cachedHeroH, 0, 1.2);
       for (var h = 0; h < heroParallaxEls.length; h++) {
         var el = heroParallaxEls[h];
         var spd = parseFloat(el.getAttribute("data-parallax")) || 0.15;
         var dy = -heroP * 180 * spd;
-        // Preserva translateX(-50%) no #hc2 mobile
-        if (el.id === "hc2" && mobileQ && mobileQ.matches) {
-          el.style.transform = "translate3d(-50%, " + dy.toFixed(1) + "px, 0)";
-        } else {
-          el.style.transform = "translate3d(0, " + dy.toFixed(1) + "px, 0)";
+        el.style.transform = "translate3d(0, " + dy.toFixed(1) + "px, 0)";
+      }
+    }
+
+    // 2) Revelação palavra por palavra no Statement (só quando visível)
+    if (inViewFlags.statement) {
+      for (var r = 0; r < wordReveals.length; r++) {
+        var vr = wordReveals[r];
+        var rect = vr.el.getBoundingClientRect();
+        var wp = clamp((vh * 0.88 - rect.top) / (vh * 0.52), 0, 1);
+        var count = vr.words.length;
+        for (var wi = 0; wi < count; wi++) {
+          vr.words[wi].classList.toggle("on", wp > (wi + 0.3) / count);
         }
       }
     }
 
-    // 2) Revelação palavra por palavra no Statement
-    for (var r = 0; r < wordReveals.length; r++) {
-      var vr = wordReveals[r];
-      var rect = vr.el.getBoundingClientRect();
-      var wp = clamp((vh * 0.88 - rect.top) / (vh * 0.52), 0, 1);
-      var count = vr.words.length;
-      for (var wi = 0; wi < count; wi++) {
-        vr.words[wi].classList.toggle("on", wp > (wi + 0.3) / count);
+    // 3) Parallax nas fotos dos 4 cartões Linha Apple 2026 (só quando visível)
+    if (inViewFlags.lineup) {
+      for (var i = 0; i < catBgs.length; i++) {
+        var card = catBgs[i].parentElement;
+        if (!card) continue;
+        var cr = card.getBoundingClientRect();
+        if (cr.bottom < -80 || cr.top > vh + 80) continue;
+        var norm = clamp((cr.top + cr.height * 0.5) / vh, 0, 1);
+        var shift = (norm - 0.5) * -20;
+        card.style.setProperty("--py", shift.toFixed(1) + "px");
       }
     }
 
-    // 3) Parallax nas fotos dos 4 cartões Linha Apple 2026 via CSS var (não conflita com hover zoom nem cutouts)
-    for (var i = 0; i < catBgs.length; i++) {
-      var card = catBgs[i].parentElement;
-      if (!card) continue;
-      var cr = card.getBoundingClientRect();
-      if (cr.bottom < -80 || cr.top > vh + 80) continue;
-      var norm = clamp((cr.top + cr.height * 0.5) / vh, 0, 1);
-      var shift = (norm - 0.5) * -20;
-      card.style.setProperty("--py", shift.toFixed(1) + "px");
-    }
-
-    // 4) Profundidade no Diferencial
-    if (diffShowcase) {
+    // 4) Profundidade no Diferencial (só quando visível)
+    if (inViewFlags.diff && diffShowcase) {
       var dr = diffShowcase.getBoundingClientRect();
       if (dr.bottom > -60 && dr.top < vh + 60) {
         var dn = clamp((dr.top + dr.height * 0.5) / vh, 0, 1);
@@ -428,19 +457,21 @@
       }
     }
 
-    // 5) Elevação sutil do cartão central em Como Funciona (desktop)
-    if (procCenterCard && window.innerWidth > 980) {
-      var pr = procCenterCard.getBoundingClientRect();
-      if (pr.bottom > -60 && pr.top < vh + 60) {
-        var pn = clamp((pr.top + pr.height * 0.5) / vh, 0, 1);
-        procCenterCard.style.transform = "translate3d(0, " + ((pn - 0.5) * -18).toFixed(1) + "px, 0)";
+    // 5) Elevação sutil do cartão central em Como Funciona (desktop, só quando visível)
+    if (procCenterCard && cachedVw > 980) {
+      if (inViewFlags.proc) {
+        var pr = procCenterCard.getBoundingClientRect();
+        if (pr.bottom > -60 && pr.top < vh + 60) {
+          var pn = clamp((pr.top + pr.height * 0.5) / vh, 0, 1);
+          procCenterCard.style.transform = "translate3d(0, " + ((pn - 0.5) * -18).toFixed(1) + "px, 0)";
+        }
       }
-    } else if (procCenterCard) {
+    } else if (procCenterCard && procCenterCard.style.transform) {
       procCenterCard.style.transform = "";
     }
 
-    // 6) Expansão suave do CTA final
-    if (ctaBox) {
+    // 6) Expansão suave do CTA final (só quando visível)
+    if (inViewFlags.cta && ctaBox) {
       var ctr = ctaBox.getBoundingClientRect();
       if (ctr.top < vh + 60) {
         var enter = smoothstep(vh + 40, vh * 0.45, ctr.top);
@@ -459,7 +490,23 @@
   }
 
   window.addEventListener("scroll", scheduleScroll, { passive: true });
-  window.addEventListener("resize", scheduleScroll, { passive: true });
+  window.addEventListener("resize", function () {
+    refreshMetrics();
+    scheduleScroll();
+  }, { passive: true });
+
+  // Pausa suave no carrossel de clientes ao segurar com o dedo no celular
+  var clientsRail = document.querySelector(".clients-rail");
+  if (clientsRail) {
+    clientsRail.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "touch") clientsRail.classList.add("is-paused");
+    }, { passive: true });
+    var resumeRail = function () {
+      clientsRail.classList.remove("is-paused");
+    };
+    clientsRail.addEventListener("pointerup", resumeRail, { passive: true });
+    clientsRail.addEventListener("pointercancel", resumeRail, { passive: true });
+  }
 
   // Brilho radial esmeralda acompanhando o cursor nos cartões
   if (!prefersReducedMotion && hoverable) {
@@ -468,7 +515,7 @@
         var rect = card.getBoundingClientRect();
         card.style.setProperty("--mx", (e.clientX - rect.left).toFixed(0) + "px");
         card.style.setProperty("--my", (e.clientY - rect.top).toFixed(0) + "px");
-      });
+      }, { passive: true });
     });
   }
 
@@ -759,6 +806,27 @@
       scopeObs.observe(el);
     });
 
+    // Ativa cálculos de parallax apenas nas seções perto da viewport
+    var sectionWatch = [
+      [statementSection, "statement"],
+      [lineupSection, "lineup"],
+      [diffSection, "diff"],
+      [processSection, "proc"],
+      [ctaSection, "cta"]
+    ];
+    var parallaxObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var key = e.target.getAttribute("data-watch-key");
+        if (key) inViewFlags[key] = e.isIntersecting;
+      });
+    }, { rootMargin: "160px 0px" });
+    sectionWatch.forEach(function (pair) {
+      if (pair[0]) {
+        pair[0].setAttribute("data-watch-key", pair[1]);
+        parallaxObs.observe(pair[0]);
+      }
+    });
+
     if (!prefersReducedMotion) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
@@ -778,6 +846,7 @@
       });
     }
   } else {
+    inViewFlags.statement = inViewFlags.lineup = inViewFlags.diff = inViewFlags.proc = inViewFlags.cta = true;
     document.querySelectorAll(".reveal").forEach(function (el) {
       el.classList.add("is-visible");
     });
