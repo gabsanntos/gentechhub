@@ -1861,6 +1861,124 @@ html.tab-hidden * {
 }
 
 /* =========================================================
+   SEÇÃO 5: CLIENTES NA LOJA (CARROSSEL AUTOMÁTICO HORIZONTAL)
+   ========================================================= */
+.section-clients {
+  padding-top: clamp(32px, 4.5vw, 60px);
+  padding-bottom: clamp(44px, 5.5vw, 72px);
+  overflow: hidden;
+}
+
+.clients-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(26px, 3.5vw, 40px);
+}
+
+.clients-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid rgba(110, 231, 183, 0.24);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  transition: border-color 0.25s ease, transform 0.25s var(--spring);
+}
+
+.clients-rating:hover {
+  border-color: rgba(110, 231, 183, 0.5);
+  transform: translateY(-2px);
+}
+
+.clients-rating strong {
+  color: #ffffff;
+}
+
+.rating-stars {
+  color: #facc15;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+}
+
+.clients-rail {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 10px 0 14px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.clients-track {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  width: max-content;
+  animation: clientsMarquee 42s linear infinite;
+  will-change: transform;
+}
+
+.clients-rail:hover .clients-track {
+  animation-play-state: paused;
+}
+
+@keyframes clientsMarquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.client-card {
+  position: relative;
+  margin: 0;
+  flex: none;
+  width: 264px;
+  aspect-ratio: 3 / 4;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: #0d1210;
+  box-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.85);
+  transition: transform 0.4s var(--spring), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.client-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 7, 8, 0) 58%, rgba(7, 7, 8, 0.48) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.client-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  transition: transform 0.65s var(--spring);
+}
+
+.client-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--emerald-border);
+  box-shadow: 0 28px 56px -18px rgba(0, 0, 0, 0.9), 0 0 32px -12px rgba(34, 197, 94, 0.35);
+}
+
+.client-card:hover img {
+  transform: scale(1.045);
+}
+
+/* =========================================================
    CTA FINAL & RODAPÉ
    ========================================================= */
 .section-cta {
@@ -2367,6 +2485,21 @@ html.tab-hidden * {
     margin-left: 0;
   }
 
+  .client-card {
+    width: 214px;
+    border-radius: 18px;
+  }
+
+  .clients-track {
+    gap: 12px;
+    animation-duration: 34s;
+  }
+
+  .clients-rail {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  }
+
   .modal-panel {
     padding: 20px;
     border-radius: 22px;
@@ -2384,7 +2517,7 @@ html.tab-hidden * {
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .drift, .gt-switch::after, .gt-mq-track, .tc, .dots i, .mini-dot.is-live { animation: none !important; }
+  .drift, .gt-switch::after, .gt-mq-track, .clients-track, .tc, .dots i, .mini-dot.is-live { animation: none !important; }
   .js .fl, .js .hero-word, .js .hero .cur { opacity: 1 !important; transform: none !important; }
   .js .hero-grid, .js .hero-word .selbox { opacity: 1 !important; }
   .statement-text .w { color: #ffffff !important; }

@@ -30,6 +30,18 @@
   var siteNav = document.getElementById("siteNav");
   var scrollProgressEl = document.getElementById("scrollProgress");
 
+  // Clique no logo sobe suave para o topo sem sujar a URL com #topo
+  var navBrand = document.querySelector(".nav-brand");
+  if (navBrand) {
+    navBrand.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      if (window.location.hash) {
+        try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (err) {}
+      }
+    });
+  }
+
   var heroVisible = true;
   var tabHidden = false;
   var cursorAnims = [];
