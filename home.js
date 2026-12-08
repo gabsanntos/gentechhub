@@ -393,15 +393,15 @@
       }
     }
 
-    // 3) Parallax nas fotos dos 4 cartões Linha Apple 2026
+    // 3) Parallax nas fotos dos 4 cartões Linha Apple 2026 via CSS var (não conflita com hover zoom nem cutouts)
     for (var i = 0; i < catBgs.length; i++) {
       var card = catBgs[i].parentElement;
       if (!card) continue;
       var cr = card.getBoundingClientRect();
       if (cr.bottom < -80 || cr.top > vh + 80) continue;
       var norm = clamp((cr.top + cr.height * 0.5) / vh, 0, 1);
-      var shift = (norm - 0.5) * -28;
-      catBgs[i].style.transform = "translate3d(0, " + shift.toFixed(1) + "px, 0) scale(1.07)";
+      var shift = (norm - 0.5) * -20;
+      card.style.setProperty("--py", shift.toFixed(1) + "px");
     }
 
     // 4) Profundidade no Diferencial
