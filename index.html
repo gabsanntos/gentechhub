@@ -2,14 +2,482 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GenTech | iPhones, MacBooks e iPads</title>
-  <meta http-equiv="refresh" content="0; url=/link-bio/" />
-  <link rel="canonical" href="https://gentechhub.com.br/link-bio/" />
-  <style>body{margin:0;background:#070708;color:#f5f7f6;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100dvh}a{color:#6ee7b7}</style>
-  <script>location.replace("/link-bio/");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070708" />
+  <title>GenTech — Ecossistema Apple sob medida para quem trabalha com Mac</title>
+  <meta name="description" content="MacBook, Mac mini, iPhone, AirPods e acessórios Apple por encomenda na configuração exata da sua rotina. Consultoria técnica, garantia oficial Apple e entrega em todo o Brasil." />
+  <meta property="og:title" content="GenTech — Ecossistema Apple sob medida" />
+  <meta property="og:description" content="O setup Apple de quem vive do que cria. Escolha a configuração exata sem pagar por sobra." />
+  <meta property="og:image" content="https://gentechhub.com.br/assets/home/hero-meadow-clean.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="./assets/logo-gentech-mark.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./home.css" />
 </head>
 <body>
-  <p>Redirecionando para <a href="/link-bio/">gentechhub.com.br/link-bio</a>…</p>
+  <!-- Navegação flutuante em vidro fosco -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#topo" aria-label="GenTech início">
+        <img src="./assets/logo-gentech-white.png" alt="GenTech" class="nav-logo" />
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#linha-apple">Linha Apple</a>
+        <a href="#diferencial">Diferencial</a>
+        <a href="#como-funciona">Encomenda</a>
+        <a href="./mac-ideal/">Mac Ideal</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-ghost" href="./link-bio/">Links</a>
+        <a class="nav-cta" href="https://wa.me/5522996189952?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20GenTech%20e%20quero%20cotar%20um%20Apple%20sob%20medida." target="_blank" rel="noopener">
+          <span>Orçamento</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- =========================================================
+         HERO: GRAMADO COM VENTO + PRODUTOS DESCENDO NO SCROLL
+         + TRANSIÇÃO CONTÍNUA ESCURECENDO ATÉ A LINHA APPLE 2026
+         ========================================================= -->
+    <section class="hero-runway" id="heroRunway" aria-label="Apresentação GenTech">
+      <div class="hero-sticky" id="heroSticky">
+        <!-- Palco com proporção travada 16:9 (cover inteligente) para manter
+             o gramado, a mesa e os 4 produtos alinhados ao pixel em qualquer tela -->
+        <div class="scene-frame" id="sceneFrame">
+          <img
+            id="meadowFallback"
+            class="meadow-img"
+            src="./assets/home/hero-meadow-clean.jpg"
+            alt="Campo gramado iluminado ao entardecer com mesa de madeira"
+            decoding="async"
+            fetchpriority="high"
+          />
+          <canvas id="meadowCanvas" class="meadow-canvas" aria-hidden="true"></canvas>
+          <canvas id="windParticles" class="wind-particles" aria-hidden="true"></canvas>
+
+          <!-- Sombras de contato na mesa de madeira (ficam mais nítidas quando cada item pousa) -->
+          <div class="desk-shadow shadow-iphone" id="shadowIphone" aria-hidden="true"></div>
+          <div class="desk-shadow shadow-macbook" id="shadowMacbook" aria-hidden="true"></div>
+          <div class="desk-shadow shadow-airpods" id="shadowAirpods" aria-hidden="true"></div>
+          <div class="desk-shadow shadow-macmini" id="shadowMacmini" aria-hidden="true"></div>
+
+          <!-- 4 produtos Apple flutuando no ar e pousando suavemente na mesa no scroll -->
+          <div class="hero-device dev-iphone" id="devIphone">
+            <img src="./assets/home/hero-iphone.png" alt="iPhone" draggable="false" />
+          </div>
+          <div class="hero-device dev-macbook" id="devMacbook">
+            <img src="./assets/home/hero-macbook.png" alt="MacBook" draggable="false" />
+          </div>
+          <div class="hero-device dev-airpods" id="devAirpods">
+            <img src="./assets/home/hero-airpods.png" alt="AirPods Pro" draggable="false" />
+          </div>
+          <div class="hero-device dev-macmini" id="devMacmini">
+            <img src="./assets/home/hero-macmini.png" alt="Mac mini" draggable="false" />
+          </div>
+        </div>
+
+        <!-- Scrim superior sutil para leitura cristalina da headline no céu -->
+        <div class="hero-top-vignette" aria-hidden="true"></div>
+
+        <!-- Camada de escurecimento contínuo controlada pelo scroll -->
+        <div class="hero-darken-veil" id="heroDarkenVeil" aria-hidden="true"></div>
+        <div class="hero-emerald-mist" id="heroEmeraldMist" aria-hidden="true"></div>
+
+        <!-- Headline compacta no céu (sem encostar nos produtos flutuantes) -->
+        <div class="hero-copy" id="heroCopy">
+          <h1 class="hero-title">O setup Apple de quem <em>trabalha sério</em>.</h1>
+          <p class="hero-sub">MacBook, Mac mini, iPhone e áudio sob encomenda na configuração exata da sua rotina.</p>
+        </div>
+
+        <!-- Indicador de rolagem discreto -->
+        <div class="hero-scroll-hint" id="heroScrollHint">
+          <span>Role para pousar o setup na mesa</span>
+          <span class="scroll-pill" aria-hidden="true">
+            <span class="scroll-dot"></span>
+          </span>
+        </div>
+
+        <!-- Ponte invisível inferior para emendar na cor exata do fundo escuro -->
+        <div class="hero-bottom-seam" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTEÚDO ESCURO CONTÍNUO (VIDRO FOSCO + VERDE ESMERALDA)
+         ========================================================= -->
+    <div class="dark-world">
+      <div class="ambient-grid" aria-hidden="true"></div>
+
+      <!-- =========================================================
+           SEÇÃO 2: LINHA APPLE 2026 (BENTO DE CATEGORIAS — REF 1)
+           ========================================================= -->
+      <section class="section section-lineup" id="linha-apple">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="kicker">Linha Apple 2026</span>
+            <h2 class="section-title">Escolha a categoria. <em>Veja o que está disponível para encomenda.</em></h2>
+            <p class="section-lead">Toque em qualquer cartão para abrir os modelos, capacidades reais e pedir cotação direta no WhatsApp.</p>
+          </div>
+
+          <div class="bento-categories reveal" role="list">
+            <!-- Cartão 1 (Alto esquerda): iPhone 18 Pro Max -->
+            <button type="button" class="cat-card cat-tall cat-iphone" data-category="iphone" role="listitem">
+              <img src="./assets/home/cat-iphone.jpg" alt="iPhone 18 Pro Max" class="cat-bg" loading="lazy" />
+              <div class="cat-scrim"></div>
+              <div class="cat-top">
+                <div class="cat-label-wrap">
+                  <span class="cat-title">iPhone 18 Pro Max</span>
+                  <span class="cat-sub">Linha iPhone 18 · Pro e Pro Max</span>
+                </div>
+                <span class="cat-arrow" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </div>
+              <div class="cat-bottom">
+                <span class="cat-pill">Ver modelos para encomenda</span>
+              </div>
+            </button>
+
+            <!-- Cartão 2 (Alto centro): MacBook & Mac mini -->
+            <button type="button" class="cat-card cat-tall cat-mac" data-category="mac" role="listitem">
+              <img src="./assets/home/cat-mac.jpg" alt="MacBook e Mac mini" class="cat-bg" loading="lazy" />
+              <div class="cat-scrim"></div>
+              <div class="cat-top">
+                <div class="cat-label-wrap">
+                  <span class="cat-title">MacBook &amp; Mac mini</span>
+                  <span class="cat-sub">Linha M5 · Air, Pro, mini e Studio</span>
+                </div>
+                <span class="cat-arrow" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </div>
+              <div class="cat-bottom">
+                <span class="cat-pill">Ver configurações M5</span>
+              </div>
+            </button>
+
+            <!-- Coluna direita empilhada: AirPods + Acessórios -->
+            <div class="cat-stack">
+              <button type="button" class="cat-card cat-short cat-airpods" data-category="airpods" role="listitem">
+                <img src="./assets/home/cat-airpods.jpg" alt="AirPods Pro e AirPods Max" class="cat-bg" loading="lazy" />
+                <div class="cat-scrim"></div>
+                <div class="cat-top">
+                  <div class="cat-label-wrap">
+                    <span class="cat-title">AirPods</span>
+                    <span class="cat-sub">AirPods Pro, 4 e Max</span>
+                  </div>
+                  <span class="cat-arrow" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </span>
+                </div>
+              </button>
+
+              <button type="button" class="cat-card cat-short cat-acessorios" data-category="acessorios" role="listitem">
+                <img src="./assets/home/cat-acessorios.jpg" alt="Acessórios Apple MagSafe e Magic" class="cat-bg" loading="lazy" />
+                <div class="cat-scrim"></div>
+                <div class="cat-top">
+                  <div class="cat-label-wrap">
+                    <span class="cat-title">Acessórios</span>
+                    <span class="cat-sub">MagSafe, Magic e cabos</span>
+                  </div>
+                  <span class="cat-arrow" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SEÇÃO 3: DIFERENCIAL GENTECH (REF 2 — EDITORIAL SPLIT)
+           ========================================================= -->
+      <section class="section section-diff" id="diferencial">
+        <div class="container">
+          <div class="diff-grid reveal">
+            <!-- Esquerda: headline editorial + explicação + legenda -->
+            <div class="diff-left">
+              <span class="kicker">Diferencial GenTech</span>
+              <h2 class="diff-title">Você conta a rotina. <em>A gente fecha o Mac certo.</em></h2>
+              <p class="diff-copy">
+                Quem trabalha com vídeo, código, design ou gestão não pode travar no meio de um projeto — nem pagar caro por sobra que nunca vai usar. A GenTech traduz o seu fluxo real em chip, RAM e SSD exatos antes de encomendar.
+              </p>
+
+              <div class="diff-legend" aria-label="Legenda da correção">
+                <span class="legend-item"><i class="swatch swatch-warn"></i> Erro comum</span>
+                <span class="legend-item"><i class="swatch swatch-ok"></i> Ajuste GenTech</span>
+              </div>
+
+              <div class="diff-actions">
+                <a class="btn-emerald" href="./mac-ideal/">
+                  <span>Fazer teste Mac Ideal</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+                <a class="btn-glass" href="https://wa.me/5522996189952?text=Ol%C3%A1%21%20Quero%20ajuda%20para%20escolher%20o%20Mac%20ideal%20para%20o%20meu%20trabalho." target="_blank" rel="noopener">Falar com especialista</a>
+              </div>
+            </div>
+
+            <!-- Direita: cartão antes/depois interativo (estilo Ref 2 em vidro escuro) -->
+            <div class="diff-right">
+              <div class="diff-showcase">
+                <div class="diff-tabs" role="tablist" aria-label="Exemplos de atendimento">
+                  <button type="button" class="diff-tab is-active" data-case="editor" role="tab" aria-selected="true">Vídeo 4K</button>
+                  <button type="button" class="diff-tab" data-case="dev" role="tab" aria-selected="false">Dev &amp; IA</button>
+                  <button type="button" class="diff-tab" data-case="mesa" role="tab" aria-selected="false">Estúdio fixo</button>
+                </div>
+
+                <div class="diff-card diff-before" id="diffBefore">
+                  <p class="diff-quote" id="diffQuote">
+                    “Quero um MacBook… acho que um <mark class="hl-warn">Air 256GB</mark>, espera, eu edito 4K no DaVinci e abro vários projetos juntos, <mark class="hl-fix">talvez 16GB dê</mark> — qual vocês indicam?”
+                  </p>
+                </div>
+
+                <div class="diff-card diff-after" id="diffAfter">
+                  <div class="diff-after-head">
+                    <span class="check-badge" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <strong class="diff-result-title" id="diffResultTitle">MacBook Pro 14&quot; M5 · 24GB RAM · 1TB SSD</strong>
+                  </div>
+                  <p class="diff-result-note" id="diffResultNote">Linha M5 já parte de 512GB e o Pro com 24GB segura timeline 4K sem aquecer nem perder fluidez.</p>
+                  <div class="diff-tags" id="diffTags">
+                    <span>Sem gargalo em 4K</span>
+                    <span>Sem pagar por sobra</span>
+                    <span>Garantia Apple 1 ano</span>
+                  </div>
+                </div>
+
+                <!-- Selo flutuante da GenTech no canto inferior direito -->
+                <div class="diff-mascot" aria-hidden="true">
+                  <img src="./assets/logo-gentech-mark.png" alt="" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SEÇÃO 4: COMO FUNCIONA A ENCOMENDA (REF 3 — 3 DARK CARDS)
+           ========================================================= -->
+      <section class="section section-process" id="como-funciona">
+        <div class="container">
+          <div class="process-head reveal">
+            <span class="kicker">Como funciona a encomenda</span>
+            <h2 class="process-title">
+              Do pedido até a sua mesa.<br />
+              <span>Sem surpresa no caminho.</span>
+            </h2>
+          </div>
+
+          <div class="process-grid reveal">
+            <!-- Passo 1 -->
+            <article class="proc-card proc-card-1">
+              <div class="proc-visual">
+                <div class="mini-win">
+                  <div class="mini-bar">
+                    <span class="mini-title">
+                      <i class="mini-dot"></i>
+                      Triagem técnica
+                    </span>
+                    <span class="mini-badge">5 toques</span>
+                  </div>
+                  <div class="mini-list">
+                    <div class="mini-row">
+                      <div>
+                        <strong>Modelo &amp; Chip</strong>
+                        <span>MacBook Pro 14&quot; · M5</span>
+                      </div>
+                      <span class="mini-ok">✓</span>
+                    </div>
+                    <div class="mini-row">
+                      <div>
+                        <strong>Memória &amp; SSD</strong>
+                        <span>24GB RAM · 1TB SSD</span>
+                      </div>
+                      <span class="mini-ok">✓</span>
+                    </div>
+                    <div class="mini-row is-highlight">
+                      <div>
+                        <strong>Acabamento</strong>
+                        <span>Preto-espacial · Lacrado</span>
+                      </div>
+                      <span class="mini-chip">Fechado</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="proc-body">
+                <h3 class="proc-card-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/><path d="M12 18v2"/></svg>
+                  <span>1. Defina a configuração</span>
+                </h3>
+                <p>Você fecha modelo, tela, RAM, armazenamento e cor pelo Mac Ideal ou direto com nossa equipe no WhatsApp. Zero adivinhação.</p>
+                <a class="proc-link" href="./mac-ideal/">Abrir configurador Mac Ideal →</a>
+              </div>
+            </article>
+
+            <!-- Passo 2 -->
+            <article class="proc-card proc-card-2">
+              <div class="proc-visual">
+                <div class="mini-win">
+                  <div class="mini-bar">
+                    <span class="mini-title">
+                      <i class="mini-dot is-live"></i>
+                      Encomenda · #GT-2026
+                    </span>
+                    <span class="mini-badge is-emerald">Confirmado</span>
+                  </div>
+                  <div class="mini-table">
+                    <div class="mt-head">
+                      <span>ETAPA</span>
+                      <span>DETALHE</span>
+                      <span>STATUS</span>
+                    </div>
+                    <div class="mt-row">
+                      <span>Cotação</span>
+                      <span>Valor final fechado</span>
+                      <span class="st-ok">OK</span>
+                    </div>
+                    <div class="mt-row">
+                      <span>Reserva</span>
+                      <span>Combinada no WhatsApp</span>
+                      <span class="st-ok">OK</span>
+                    </div>
+                    <div class="mt-row is-active">
+                      <span>Prazo</span>
+                      <span>Acompanhamento direto</span>
+                      <span class="st-live">Ativo</span>
+                    </div>
+                  </div>
+                  <div class="mini-actions">
+                    <span class="ma-btn is-primary">Aprovar</span>
+                    <span class="ma-btn">Prazo</span>
+                    <span class="ma-btn">Nota</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="proc-body">
+                <h3 class="proc-card-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  <span>2. Orçamento e reserva</span>
+                </h3>
+                <p>Passamos o valor final e a previsão de entrega por escrito antes de confirmar. Você acompanha cada etapa direto pelo WhatsApp.</p>
+                <a class="proc-link" href="https://wa.me/5522996189952?text=Ol%C3%A1%21%20Quero%20pedir%20um%20or%C3%A7amento%20por%20encomenda%20na%20GenTech." target="_blank" rel="noopener">Solicitar orçamento →</a>
+              </div>
+            </article>
+
+            <!-- Passo 3 -->
+            <article class="proc-card proc-card-3">
+              <div class="proc-visual">
+                <div class="mini-win">
+                  <div class="mini-bar">
+                    <span class="mini-title">
+                      <i class="mini-dot"></i>
+                      Entrega &amp; Pós-venda
+                    </span>
+                    <span class="mini-badge">5,0 ★ Google</span>
+                  </div>
+                  <div class="mini-query">Conferência antes da entrega</div>
+                  <div class="mini-checks">
+                    <div class="mc-item"><span>Caixa original lacrada</span><strong>100%</strong></div>
+                    <div class="mc-item"><span>Garantia oficial Apple</span><strong>1 ano</strong></div>
+                    <div class="mc-item"><span>Retirada Araruama ou envio</span><strong>Segurado</strong></div>
+                  </div>
+                  <div class="mini-answer">
+                    <span class="mini-spark">✦</span>
+                    <span>Apoio completo na migração e uso após a entrega.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="proc-body">
+                <h3 class="proc-card-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                  <span>3. Entrega e pós-venda</span>
+                </h3>
+                <p>Retire na nossa loja no Centro de Araruama ou receba com envio segurado. Produto lacrado, garantia oficial Apple e suporte humano de verdade.</p>
+                <a class="proc-link" href="https://g.page/r/CVzeAs3ReR8NEBM/review" target="_blank" rel="noopener">Ver avaliações 5,0 ★ no Google →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           CTA FINAL EM VIDRO FOSCO
+           ========================================================= -->
+      <section class="section section-cta">
+        <div class="container">
+          <div class="cta-box reveal">
+            <div class="cta-glow" aria-hidden="true"></div>
+            <span class="kicker">Pronto para dar o próximo passo?</span>
+            <h2 class="cta-title">Monte o seu ecossistema Apple <em>sem erro</em>.</h2>
+            <p class="cta-sub">Atendimento direto com quem entende de Mac, iPhone e fluxo de trabalho real.</p>
+            <div class="cta-buttons">
+              <a class="btn-emerald" href="https://wa.me/5522996189952?text=Ol%C3%A1%21%20Vim%20pelo%20site%20gentechhub.com.br%20e%20quero%20montar%20meu%20or%C3%A7amento%20Apple." target="_blank" rel="noopener">
+                <span>Chamar no WhatsApp</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+              <a class="btn-glass" href="./mac-ideal/">Descobrir meu Mac Ideal</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           RODAPÉ
+           ========================================================= -->
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            <img src="./assets/logo-gentech-white.png" alt="GenTech" class="footer-logo" />
+            <p>R. Conselheiro Macedo Soares, 117 — Centro, Araruama · RJ</p>
+            <p class="footer-meta">WhatsApp (22) 99618-9952 · @gentech_iphones · 5,0 ★ no Google</p>
+          </div>
+          <div class="footer-links">
+            <a href="./link-bio/">Link na Bio</a>
+            <a href="./mac-ideal/">Mac Ideal</a>
+            <a href="https://guiadeatalhosmac.com.br/" target="_blank" rel="noopener">Guia de Atalhos</a>
+            <a href="https://www.instagram.com/gentech_iphones/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       MODAL / GAVETA DE PRODUTOS POR CATEGORIA (LINHA APPLE 2026)
+       ========================================================= -->
+  <div class="modal-backdrop" id="catModal" hidden aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <span class="kicker" id="modalKicker">Linha Apple 2026</span>
+          <h3 class="modal-title" id="modalTitle">Categoria</h3>
+          <p class="modal-sub" id="modalSub">Disponível por encomenda na GenTech.</p>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Fechar janela">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-products" id="modalProducts"></div>
+
+      <div class="modal-extra" id="modalExtra"></div>
+    </div>
+  </div>
+
+  <script src="./home.js"></script>
 </body>
 </html>
