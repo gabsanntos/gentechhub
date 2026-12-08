@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GenTech | iPhones, MacBooks e iPads — Envio para todo o Brasil</title>
+  <meta name="description" content="GenTech iPhones &amp; Informática. Produtos Apple lacrados por encomenda e seminovos selecionados. Orçamentos no WhatsApp, lançamentos Apple, Mac Ideal e Guia de Atalhos." />
+  <meta name="theme-color" content="#060b08" />
+  <link rel="icon" type="image/png" href="../assets/logo-gentech-mark.png" />
+  <link rel="apple-touch-icon" href="../assets/logo-gentech-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("gentech_bio_theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-beam"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <div class="bg-bloom-bottom"></div>
+  </div>
+
+  <main class="shell">
+    <!-- Barra superior -->
+    <div class="topbar">
+      <div class="status-pill" aria-label="Atendimento para todo o Brasil">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Envio para todo o Brasil</span>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar modo claro e escuro" title="Alternar tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cabeçalho / Perfil -->
+    <header class="profile">
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          <img src="../assets/avatar-gentech.png" alt="Logo GenTech" class="avatar-img" width="86" height="86" />
+        </div>
+      </div>
+
+      <div class="name-row">
+        <h1>GenTech</h1>
+        <span class="verified" title="Loja verificada" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.7 1.7-1.1 3 1.1 3-2.7 1.7-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.7-1.7 1.1-3-1.1-3 2.7-1.7.9-3.1 3.2.3L12 2zm-1.2 13.2l5-5-1.1-1.1-3.9 3.9-1.7-1.7-1.1 1.1 2.8 2.8z"/></svg>
+        </span>
+      </div>
+
+      <p class="handle">@gentech_iphones</p>
+      <p class="tagline">iPhones, MacBooks e iPads • Lacrados sob encomenda e seminovos</p>
+
+      <div class="proof-row">
+        <a href="#avaliacoes" class="proof-pill proof-pill-star">
+          <svg class="star-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.175 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 00-.364-1.118L2.075 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.96z"/></svg>
+          <strong>5,0</strong> <span>no Google (16)</span>
+        </a>
+        <span class="proof-pill">
+          <strong>Araruama</strong> <span>· RJ</span>
+        </span>
+      </div>
+
+      <div class="divider-dot" aria-hidden="true"><span></span></div>
+    </header>
+
+    <!-- 1. WHATSAPP — Destaque máximo (cartão branco) -->
+    <section class="stack" aria-label="Links principais">
+      <a
+        class="card card-hero"
+        data-wa="Oi! Vim pelo link na bio da GenTech e queria fazer um orçamento."
+        href="https://wa.me/5522996189952?text=Oi!%20Vim%20pelo%20link%20na%20bio%20da%20GenTech%20e%20queria%20fazer%20um%20or%C3%A7amento."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="card-icon card-icon-hero" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="eyebrow eyebrow-hero">
+            <span>WHATSAPP</span>
+            <span class="pulse-dot" aria-hidden="true"></span>
+          </div>
+          <h2 class="title-hero">Peça seu <span class="title-accent-hero">orçamento</span></h2>
+          <p>Conte qual Apple você procura e receba a melhor opção e o valor certinho pro seu uso.</p>
+        </div>
+        <span class="arrow-btn arrow-btn-hero" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </span>
+      </a>
+
+      <!-- 2. LANÇAMENTOS APPLE DISPONÍVEIS -->
+      <button type="button" class="card card-feature" data-open-modal="modal-lancamentos">
+        <div class="feature-media feature-media-lancamentos feature-media-photo feature-media-video">
+          <span class="badge badge-emerald"><span class="badge-dot"></span>LANÇAMENTOS APPLE</span>
+          <video
+            src="../assets/capa-lancamentos.mp4?v=3"
+            poster="../assets/capa-lancamentos-poster.jpg?v=2"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-hidden="true"
+          ></video>
+        </div>
+        <div class="feature-content">
+          <h3 class="title-launch">Lançamentos <span class="title-accent">Apple 2026</span></h3>
+          <p>Lançamentos Apple sob encomenda. Escolha o modelo e já peça o valor no Whatsapp.</p>
+          <div class="tag-row">
+            <span class="tag">MacBook Air &amp; Pro M5</span>
+            <span class="tag">iPhone 18 Pro</span>
+            <span class="tag">iPad Pro M5</span>
+          </div>
+          <div class="feature-cta">
+            <span>Ver modelos disponíveis</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </button>
+
+      <!-- 3. DESCUBRA SEU MAC IDEAL -->
+      <a
+        class="card card-feature"
+        id="cardMacIdeal"
+        href="../mac-ideal/"
+      >
+        <div class="feature-media feature-media-mac feature-media-photo feature-media-mac-photo">
+          <span class="badge badge-emerald badge-right"><span class="badge-dot"></span>MAC IDEAL</span>
+          <img src="../assets/capa-mac-ideal.jpg" alt="Mockup do quiz Descubra seu Mac Ideal no iPhone" loading="lazy" />
+        </div>
+        <div class="feature-content">
+          <h3 class="title-launch">Descubra seu <span class="title-accent">Mac ideal</span></h3>
+          <p>Responda como é a sua rotina e monte o MacBook certo de tela, memória e armazenamento — já pronto pra orçamento.</p>
+          <div class="feature-cta">
+            <span>Descobrir meu Mac ideal</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <!-- 4. TRADE-IN (acima das avaliações) -->
+      <a
+        class="card card-compact"
+        data-wa="Oi! Quero avaliar meu Apple usado para usar na troca (Trade-in)."
+        href="https://wa.me/5522996189952?text=Oi!%20Quero%20avaliar%20meu%20Apple%20usado%20para%20usar%20na%20troca%20(Trade-in)."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="eyebrow">TRADE-IN</div>
+          <h3 class="title-compact">Use seu Apple <span class="title-accent">na troca</span></h3>
+          <p>Avalie seu iPhone ou MacBook atual como parte do pagamento do seu novo aparelho.</p>
+        </div>
+        <span class="arrow-btn" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </span>
+      </a>
+    </section>
+
+    <!-- 5. AVALIAÇÕES DO GOOGLE (carrossel horizontal automático fluido) -->
+    <section class="reviews-section" id="avaliacoes" aria-label="Avaliações reais no Google">
+      <div class="reviews-head">
+        <div>
+          <div class="eyebrow eyebrow-emerald">AVALIAÇÕES VERIFICADAS</div>
+          <h3 class="title-launch">Nota <span class="title-accent">5,0 no Google</span></h3>
+        </div>
+        <a
+          class="google-link"
+          href="https://g.page/r/CVzeAs3ReR8NEBM/review"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Ver todas (16)</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <div class="marquee-viewport" aria-label="Depoimentos de clientes passando automaticamente">
+        <div class="marquee-track">
+          <!-- Conjunto 1 -->
+          <article class="review-card">
+            <div class="review-top">
+              <div class="review-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+              <span class="review-source">Google</span>
+            </div>
+            <p class="review-text">“Adquiri um MacBook e um iPhone e só tenho elogios! O atendimento do Gabriel e esposa foi excelente, além da rapidez na entrega e preços maravilhosos!!”</p>
+            <div class="review-author">
+              <span class="author-badge">MA</span>
+              <div>
+                <strong>Marcela Alhadas</strong>
+                <span>Avaliação verificada</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-top">
+              <div class="review-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+              <span class="review-source">Google</span>
+            </div>
+            <p class="review-text">“Ótimo atendimento, super atencioso o dono sanou minhas dúvidas, conheci através do Instagram nos reels, logo entrei em contato e em 3 dias estou com meu celular novo. Pode confiar!”</p>
+            <div class="review-author">
+              <span class="author-badge">BS</span>
+              <div>
+                <strong>Brenno Santos</strong>
+                <span>Avaliação verificada</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-top">
+              <div class="review-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+              <span class="review-source">Google</span>
+            </div>
+            <p class="review-text">“Excelente loja, atendimento sensacional, muito atenciosos, só produto de primeira linha, não troco de aparelho em outra loja nunca mais, 100% de segurança e compromisso.”</p>
+            <div class="review-author">
+              <span class="author-badge">WS</span>
+              <div>
+                <strong>Wagner Santos</strong>
+                <span>Avaliação verificada</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-top">
+              <div class="review-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+              <span class="review-source">Google</span>
+            </div>
+            <p class="review-text">“Peguei um MacBook e um iPad e o preço e atendimento foram MUITO bons! Produtos genuínos e atendimento super atencioso.”</p>
+            <div class="review-author">
+              <span class="author-badge">G</span>
+              <div>
+                <strong>Cliente GenTech</strong>
+                <span>Destaque Google Maps</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Conjunto 2 (duplicado para loop contínuo sem corte) -->
+          <article class="review-card" aria-hidden="true">
+            <div class="review-top">
+              <div class="review-stars">★★★★★</div>
+              <span class="review-source">Google</span>
+            </div>
+            <p class="review-text">“Adquiri um MacBook e um iPhone e só tenho elogios! O atendimento do Gabriel e esposa foi excelente, além da rapidez na entrega e preços maravilhosos!!”</p>
+            <div class="review-author">
+              <span class="author-badge">MA</span>
+              <div>
+                <strong>Marcela Alhadas</strong>
+                <span>Avaliação verificada</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card" aria-hidden="true">
+            <div class="review-top">
+              <div class="review-stars">★★★★★</div>
+              <span class="review-source">Google</span>
+            </div>
+            <p class="review-text">“Ótimo atendimento, super atencioso o dono sanou minhas dúvidas, conheci através do Instagram nos reels, logo entrei em contato e em 3 dias estou com meu celular novo. Pode confiar!”</p>
+            <div class="review-author">
+              <span class="author-badge">BS</span>
+              <div>
+                <strong>Brenno Santos</strong>
+                <span>Avaliação verificada</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card" aria-hidden="true">
+            <div class="review-top">
+              <div class="review-stars">★★★★★</div>
+              <span class="review-source">Google</span>
+            </div>
+            <p class="review-text">“Excelente loja, atendimento sensacional, muito atenciosos, só produto de primeira linha, não troco de aparelho em outra loja nunca mais, 100% de segurança e compromisso.”</p>
+            <div class="review-author">
+              <span class="author-badge">WS</span>
+              <div>
+                <strong>Wagner Santos</strong>
+                <span>Avaliação verificada</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card" aria-hidden="true">
+            <div class="review-top">
+              <div class="review-stars">★★★★★</div>
+              <span class="review-source">Google</span>
+            </div>
+            <p class="review-text">“Peguei um MacBook e um iPad e o preço e atendimento foram MUITO bons! Produtos genuínos e atendimento super atencioso.”</p>
+            <div class="review-author">
+              <span class="author-badge">G</span>
+              <div>
+                <strong>Cliente GenTech</strong>
+                <span>Destaque Google Maps</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COMO FUNCIONA A ENCOMENDA + 7. GUIA DE ATALHOS DO MAC -->
+    <section class="stack" aria-label="Informações e guia gratuito">
+      <button type="button" class="card card-compact" data-open-modal="modal-encomenda">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="eyebrow">COMPRA SEGURA</div>
+          <h3 class="title-compact">Como funciona a <span class="title-accent">encomenda</span></h3>
+          <p>Entenda em 3 passos: orçamento, contrato digital e entrega segura em todo o Brasil.</p>
+        </div>
+        <span class="arrow-btn" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </span>
+      </button>
+
+      <!-- 7. GUIA DE ATALHOS DO MAC -->
+      <a
+        class="card card-feature"
+        href="https://guiadeatalhosmac.com.br/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="feature-media feature-media-guia feature-media-photo">
+          <span class="badge badge-emerald"><span class="badge-dot"></span>GUIA GRATUITO</span>
+          <img src="../assets/capa-guia-atalhos.jpg" alt="Guia de Atalhos do Mac em um MacBook" loading="lazy" />
+        </div>
+        <div class="feature-content">
+          <h3 class="title-launch">Guia de <span class="title-accent">Atalhos do Mac</span></h3>
+          <p>Todos os atalhos essenciais do macOS e apps criativos organizados pra você dominar seu MacBook em minutos.</p>
+          <div class="feature-cta">
+            <span>Acessar guia grátis</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </div>
+        </div>
+      </a>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+      <div class="footer-brand">
+        <img src="../assets/logo-gentech-white.png" alt="GenTech" class="footer-logo logo-dark-only" />
+        <img src="../assets/logo-gentech-full.png" alt="GenTech" class="footer-logo logo-light-only" />
+      </div>
+      <p class="footer-address">R. Conselheiro Macedo Soares, 117 • Centro, Araruama - RJ</p>
+      <div class="footer-pills">
+        <a href="https://instagram.com/gentech_iphones" target="_blank" rel="noopener noreferrer" class="social-pill">@gentech_iphones</a>
+        <a href="https://g.page/r/CVzeAs3ReR8NEBM/review" target="_blank" rel="noopener noreferrer" class="social-pill">Google Maps</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal: Lançamentos Apple disponíveis -->
+  <div class="modal-backdrop" id="modal-lancamentos" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="titulo-lancamentos">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow eyebrow-emerald">SOB ENCOMENDA</div>
+          <h3 id="titulo-lancamentos">Lançamentos Apple</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="modal-desc">Toque no modelo que você procura para pedir o orçamento direto no WhatsApp:</p>
+      <div class="launch-list">
+        <a class="launch-item" target="_blank" rel="noopener noreferrer" href="https://wa.me/5522996189952?text=Oi!%20Tenho%20interesse%20no%20MacBook%20Air%20M5.%20Pode%20me%20passar%20os%20valores%3F">
+          <div>
+            <strong>MacBook Air M5 (13" e 15")</strong>
+            <span>16GB ou 24GB • A partir de 512GB</span>
+          </div>
+          <span class="launch-arrow">↗</span>
+        </a>
+        <a class="launch-item" target="_blank" rel="noopener noreferrer" href="https://wa.me/5522996189952?text=Oi!%20Tenho%20interesse%20no%20MacBook%20Pro%20M5.%20Pode%20me%20passar%20os%20valores%3F">
+          <div>
+            <strong>MacBook Pro M5 / Pro / Max (14" e 16")</strong>
+            <span>Performance profissional • A partir de 512GB</span>
+          </div>
+          <span class="launch-arrow">↗</span>
+        </a>
+        <a class="launch-item" target="_blank" rel="noopener noreferrer" href="https://wa.me/5522996189952?text=Oi!%20Tenho%20interesse%20no%20iPhone%2018%20Pro%20ou%20Pro%20Max.%20Pode%20me%20passar%20os%20valores%3F">
+          <div>
+            <strong>iPhone 18 Pro &amp; 18 Pro Max</strong>
+            <span>256GB, 512GB, 1TB ou 2TB</span>
+          </div>
+          <span class="launch-arrow">↗</span>
+        </a>
+        <a class="launch-item" target="_blank" rel="noopener noreferrer" href="https://wa.me/5522996189952?text=Oi!%20Tenho%20interesse%20no%20iPhone%20Air.%20Pode%20me%20passar%20os%20valores%3F">
+          <div>
+            <strong>iPhone Air</strong>
+            <span>256GB, 512GB ou 1TB</span>
+          </div>
+          <span class="launch-arrow">↗</span>
+        </a>
+        <a class="launch-item" target="_blank" rel="noopener noreferrer" href="https://wa.me/5522996189952?text=Oi!%20Tenho%20interesse%20no%20iPad%20Pro%20M5.%20Pode%20me%20passar%20os%20valores%3F">
+          <div>
+            <strong>iPad Pro M5 (11" e 13")</strong>
+            <span>Wi-Fi ou Cellular • A partir de 256GB</span>
+          </div>
+          <span class="launch-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Como funciona a encomenda -->
+  <div class="modal-backdrop" id="modal-encomenda" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="titulo-encomenda">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow eyebrow-emerald">PASSO A PASSO</div>
+          <h3 id="titulo-encomenda">Como funciona a encomenda</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <ol class="steps-list">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            <strong>Escolha e orçamento no WhatsApp</strong>
+            <p>Você diz o aparelho ou o seu uso e recebe a recomendação exata e o valor fechado no Pix ou cartão.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            <strong>Contrato digital e pedido garantido</strong>
+            <p>Tudo formalizado em contrato digital da GenTech antes do pagamento, com transparência total no prazo.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>
+            <strong>Entrega para todo o Brasil ou retirada</strong>
+            <p>Aparelho lacrado com garantia oficial Apple. Envio seguro para todo o país ou retirada no Centro de Araruama.</p>
+          </div>
+        </li>
+      </ol>
+      <a
+        class="modal-cta"
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://wa.me/5522996189952?text=Oi!%20Vi%20como%20funciona%20a%20encomenda%20e%20queria%20tirar%20uma%20d%C3%BAvida."
+      >
+        <span>Falar com o Gabriel no WhatsApp</span>
+        <span>↗</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
