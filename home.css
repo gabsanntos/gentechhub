@@ -59,6 +59,22 @@ button { font: inherit; color: inherit; }
   margin: 0 auto;
 }
 
+/* Barra de progresso de rolagem no topo */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  z-index: 90;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #22c55e 0%, #6ee7b7 60%, #bbf7d0 100%);
+  box-shadow: 0 0 14px rgba(74, 222, 128, 0.75);
+  pointer-events: none;
+  will-change: transform;
+}
+
 /* =========================================================
    NAVEGAÇÃO FLUTUANTE (VIDRO FOSCO)
    ========================================================= */
@@ -171,215 +187,118 @@ button { font: inherit; color: inherit; }
 }
 
 /* =========================================================
-   HERO: GRAMADO COM VENTO + PRODUTOS DESCENDO NO SCROLL
+   HERO: IMAGEM DA MARIA + PARALLAX E ESCURECIMENTO NO SCROLL
    ========================================================= */
-.hero-runway {
+.hero-section {
   position: relative;
-  height: 245vh;
-  background: #070708;
-}
-
-.hero-sticky {
-  position: sticky;
-  top: 0;
   height: 100svh;
+  min-height: 620px;
+  max-height: 980px;
   width: 100%;
   overflow: hidden;
   background: #070708;
 }
 
-.scene-frame {
+.hero-media {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  /* Dimensões exatas 16:9 calculadas por JS para travar os 4 produtos à mesa em qualquer tela */
-  width: 100vw;
-  height: 56.25vw;
-  min-height: 100svh;
-  min-width: 177.78svh;
-  transform: translate3d(-50%, -50%, 0);
-  transform-origin: center 58%;
+  inset: -4% 0 -8% 0;
+  z-index: 1;
   will-change: transform, filter;
+  transform-origin: center 54%;
 }
 
-.meadow-img,
-.meadow-canvas,
-.wind-particles {
-  position: absolute;
-  inset: 0;
+.hero-img {
   width: 100%;
   height: 100%;
-  display: block;
-}
-
-.meadow-img {
   object-fit: cover;
+  object-position: 50% 52%;
   user-select: none;
   pointer-events: none;
 }
 
-.meadow-canvas {
-  z-index: 2;
-  pointer-events: none;
-}
-
-.wind-particles {
-  z-index: 6;
-  pointer-events: none;
-}
-
-/* Sombras realistas projetadas sobre a mesa de madeira */
-.desk-shadow {
-  position: absolute;
-  z-index: 4;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(16, 12, 6, 0.72) 0%, rgba(16, 12, 6, 0.34) 48%, rgba(16, 12, 6, 0) 74%);
-  pointer-events: none;
-  will-change: transform, opacity, filter;
-  opacity: 0.14;
-  filter: blur(14px);
-}
-
-.shadow-iphone {
-  left: 28.6%;
-  top: 63.4%;
-  width: 7.4%;
-  height: 2.6%;
-}
-
-.shadow-macbook {
-  left: 36.2%;
-  top: 63.8%;
-  width: 16.5%;
-  height: 4.1%;
-}
-
-.shadow-macmini {
-  left: 52.8%;
-  top: 65.2%;
-  width: 10.6%;
-  height: 3.1%;
-}
-
-.shadow-airpods {
-  left: 49.4%;
-  top: 62.6%;
-  width: 4.8%;
-  height: 1.9%;
-}
-
-/* 4 Produtos Apple com coordenadas exatas da imagem 4K original */
-.hero-device {
-  position: absolute;
-  z-index: 5;
-  pointer-events: none;
-  will-change: transform, filter;
-  transform-origin: center center;
-}
-
-.hero-device img {
-  width: 100%;
-  height: auto;
-  display: block;
-  user-select: none;
-  filter: drop-shadow(0 18px 28px rgba(14, 18, 10, 0.28));
-}
-
-.dev-iphone {
-  left: 32.71%;
-  top: 39.44%;
-  width: 7.08%;
-}
-
-.dev-macbook {
-  left: 41.72%;
-  top: 24.17%;
-  width: 16.35%;
-  z-index: 6;
-}
-
-.dev-airpods {
-  left: 61.72%;
-  top: 30.74%;
-  width: 5.18%;
-  z-index: 7;
-}
-
-.dev-macmini {
-  left: 58.39%;
-  top: 47.31%;
-  width: 11.46%;
-}
-
-/* Scrim suave no topo para garantir contraste impecável da headline sobre o céu */
+/* Contraste suave no topo para leitura limpa da headline sobre o céu claro */
 .hero-top-vignette {
   position: absolute;
   inset: 0;
-  z-index: 7;
+  z-index: 3;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(8, 12, 9, 0.56) 0%, rgba(8, 12, 9, 0.24) 24%, rgba(8, 12, 9, 0) 48%),
-    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(8, 12, 9, 0.44) 0%, transparent 72%);
+    linear-gradient(180deg, rgba(7, 10, 8, 0.52) 0%, rgba(7, 10, 8, 0.24) 26%, rgba(7, 10, 8, 0) 48%),
+    radial-gradient(ellipse 85% 42% at 50% 18%, rgba(7, 10, 8, 0.34) 0%, transparent 72%);
 }
 
-/* Camada de escurecimento contínuo controlada pelo scroll (0 -> 1) */
+/* Camada de escurecimento contínuo controlada pelo scroll */
 .hero-darken-veil {
   position: absolute;
   inset: 0;
-  z-index: 8;
+  z-index: 4;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 100% 85% at 50% 44%, rgba(7, 7, 8, 0.82) 0%, rgba(7, 7, 8, 0.96) 65%, #070708 100%),
-    linear-gradient(180deg, rgba(7, 7, 8, 0.88) 0%, #070708 100%);
+    radial-gradient(ellipse 95% 78% at 50% 52%, rgba(7, 7, 8, 0.72) 0%, rgba(7, 7, 8, 0.94) 68%, #070708 100%),
+    linear-gradient(180deg, rgba(7, 7, 8, 0.86) 0%, #070708 100%);
   opacity: 0;
   will-change: opacity;
 }
 
-.hero-emerald-mist {
-  position: absolute;
-  inset: 0;
-  z-index: 9;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 68% 44% at 50% 88%, rgba(34, 197, 94, 0.22) 0%, rgba(34, 197, 94, 0.06) 44%, transparent 74%),
-    radial-gradient(circle at 20% 70%, rgba(110, 231, 183, 0.08) 0%, transparent 45%);
-  opacity: 0;
-  will-change: opacity;
-}
-
-/* Emenda inferior invisível que garante fusão total com o fundo #070708 */
+/* Emenda inferior longa e contínua para fundir o gramado no #070708 sem linha de corte */
 .hero-bottom-seam {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 22vh;
-  z-index: 10;
+  height: 30vh;
+  z-index: 5;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(7, 7, 8, 0) 0%, rgba(7, 7, 8, 0.52) 56%, #070708 100%);
+  background: linear-gradient(180deg, rgba(7, 7, 8, 0) 0%, rgba(7, 7, 8, 0.45) 48%, rgba(7, 7, 8, 0.9) 82%, #070708 100%);
 }
 
-/* Headline compacta no céu — limpa acima do MacBook */
+/* Headline equilibrada no céu acima dos produtos (sem ficar colada no topo) */
 .hero-copy {
   position: absolute;
-  top: clamp(76px, 10.5vh, 102px);
+  top: clamp(104px, 14.5vh, 160px);
   left: 50%;
   transform: translate3d(-50%, 0, 0);
-  z-index: 12;
-  width: min(760px, calc(100% - 36px));
+  z-index: 8;
+  width: min(880px, calc(100% - 36px));
   text-align: center;
   will-change: transform, opacity;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ecfdf5;
+  background: rgba(7, 12, 9, 0.48);
+  border: 1px solid rgba(110, 231, 183, 0.34);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  margin-bottom: 12px;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 12px #4ade80;
 }
 
 .hero-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 2.95vw, 2.55rem);
+  font-size: clamp(1.75rem, 3.1vw, 2.75rem);
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.07;
   letter-spacing: -0.032em;
   color: #ffffff;
-  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.44);
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
 }
 
 .hero-title em {
@@ -392,71 +311,63 @@ button { font: inherit; color: inherit; }
 }
 
 .hero-sub {
-  margin: 8px auto 0;
+  margin: 10px auto 0;
   max-width: 680px;
-  font-size: clamp(0.86rem, 1.1vw, 0.95rem);
-  line-height: 1.45;
-  color: rgba(248, 252, 249, 0.9);
+  font-size: clamp(0.88rem, 1.12vw, 0.98rem);
+  line-height: 1.48;
+  color: rgba(248, 252, 249, 0.92);
   text-shadow: 0 4px 16px rgba(0, 0, 0, 0.48);
 }
 
-/* Indicador de rolagem */
+/* Botão/indicador de rolagem na base */
 .hero-scroll-hint {
   position: absolute;
-  bottom: 28px;
+  bottom: clamp(24px, 4.5vh, 42px);
   left: 50%;
   transform: translateX(-50%);
-  z-index: 12;
+  z-index: 8;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
+  gap: 8px;
+  padding: 10px 18px;
   border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.88);
-  background: rgba(7, 9, 8, 0.56);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(7, 10, 8, 0.54);
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s ease, border-color 0.25s ease, transform 0.25s var(--spring);
   white-space: nowrap;
 }
 
-.scroll-pill {
-  width: 16px;
-  height: 24px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(110, 231, 183, 0.7);
-  display: inline-flex;
-  justify-content: center;
-  padding-top: 4px;
+.hero-scroll-hint:hover {
+  border-color: rgba(110, 231, 183, 0.48);
+  transform: translateX(-50%) translateY(-2px);
 }
 
-.scroll-dot {
-  width: 3px;
-  height: 6px;
-  border-radius: 999px;
-  background: #4ade80;
-  animation: scrollBob 1.7s ease-in-out infinite;
+.hero-scroll-hint svg {
+  color: #4ade80;
+  animation: scrollNudge 2s ease-in-out infinite;
 }
 
-@keyframes scrollBob {
-  0%, 100% { transform: translateY(0); opacity: 1; }
-  65% { transform: translateY(8px); opacity: 0.25; }
+@keyframes scrollNudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
 }
 
 /* =========================================================
-   MUNDO ESCURO CONTÍNUO (SOBREPOSIÇÃO SUAVE SOBRE A HERO)
+   MUNDO ESCURO CONTÍNUO (SOBREPOSIÇÃO DIRETA — ZERO VAZIO)
    ========================================================= */
 .dark-world {
   position: relative;
   z-index: 20;
-  margin-top: -12vh;
-  padding-top: 8vh;
+  margin-top: -10vh;
+  padding-top: 2vh;
   background:
-    radial-gradient(ellipse 80% 420px at 50% 0%, rgba(34, 197, 94, 0.11) 0%, rgba(7, 7, 8, 0) 68%),
-    linear-gradient(180deg, rgba(7, 7, 8, 0) 0%, rgba(7, 7, 8, 0.82) 7vh, #070708 14vh);
+    radial-gradient(ellipse 75% 340px at 50% 0%, rgba(34, 197, 94, 0.1) 0%, rgba(7, 7, 8, 0) 65%),
+    linear-gradient(180deg, rgba(7, 7, 8, 0) 0%, rgba(7, 7, 8, 0.78) 6vh, #070708 11vh);
 }
 
 .ambient-grid {
@@ -475,11 +386,11 @@ button { font: inherit; color: inherit; }
 .section {
   position: relative;
   z-index: 2;
-  padding: clamp(68px, 8.5vw, 118px) 0;
+  padding: clamp(64px, 7.5vw, 108px) 0;
 }
 
 .section-lineup {
-  padding-top: clamp(48px, 6vw, 88px);
+  padding-top: clamp(28px, 4vw, 52px);
 }
 
 .kicker {
@@ -522,16 +433,120 @@ button { font: inherit; color: inherit; }
   color: var(--text-muted);
 }
 
-/* Animação de entrada suave no scroll */
+/* Animação de entrada suave e escalonada no scroll */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+  transform: translateY(30px) scale(0.985);
+  transition: opacity 0.8s var(--ease), transform 0.85s var(--spring);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+
+/* Cascata automática nos cartões Bento e Como Funciona */
+.bento-categories .cat-card,
+.process-grid .proc-card {
+  opacity: 0;
+  transform: translateY(34px) scale(0.975);
+  transition:
+    opacity 0.75s var(--ease),
+    transform 0.8s var(--spring),
+    border-color 0.35s var(--ease),
+    box-shadow 0.38s var(--ease);
+}
+
+.bento-categories.is-visible .cat-card,
+.process-grid.is-visible .proc-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.bento-categories.is-visible .cat-iphone { transition-delay: 0.04s; }
+.bento-categories.is-visible .cat-mac { transition-delay: 0.14s; }
+.bento-categories.is-visible .cat-airpods { transition-delay: 0.22s; }
+.bento-categories.is-visible .cat-acessorios { transition-delay: 0.30s; }
+
+.process-grid.is-visible .proc-card-1 { transition-delay: 0.04s; }
+.process-grid.is-visible .proc-card-2 { transition-delay: 0.16s; }
+.process-grid.is-visible .proc-card-3 { transition-delay: 0.28s; }
+
+/* Highlight animado tipo caneta marca-texto no Diferencial */
+.hl-warn,
+.hl-fix {
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.75s var(--ease);
+}
+
+.diff-grid.is-visible .hl-warn {
+  background-size: 100% 100%;
+  transition-delay: 0.25s;
+}
+
+.diff-grid.is-visible .hl-fix {
+  background-size: 100% 100%;
+  transition-delay: 0.52s;
+}
+
+.diff-grid .check-badge {
+  transform: scale(0.6);
+  transition: transform 0.6s var(--spring) 0.45s;
+}
+
+.diff-grid.is-visible .check-badge {
+  transform: scale(1);
+}
+
+/* Brilho radial esmeralda que acompanha o cursor/toque nos cartões */
+.cat-card::before,
+.proc-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(74, 222, 128, 0.16),
+    transparent 65%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.cat-card:hover::before,
+.proc-card:hover::before {
+  opacity: 1;
+}
+
+.cat-bg {
+  will-change: transform;
+}
+
+.mini-win {
+  transition: transform 0.45s var(--spring), border-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.proc-card:hover .mini-win {
+  transform: translateY(-5px) scale(1.015);
+  border-color: rgba(110, 231, 183, 0.24);
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.8), 0 0 26px -12px rgba(34, 197, 94, 0.35);
+}
+
+.mini-dot.is-live {
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+  50% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+}
+
+.cta-box {
+  will-change: transform;
 }
 
 /* =========================================================
@@ -874,7 +889,7 @@ button { font: inherit; color: inherit; }
 }
 
 .hl-warn {
-  background: rgba(250, 204, 21, 0.22);
+  background-image: linear-gradient(120deg, rgba(250, 204, 21, 0.26), rgba(250, 204, 21, 0.18));
   color: #fef08a;
   padding: 1px 6px;
   border-radius: 6px;
@@ -883,7 +898,7 @@ button { font: inherit; color: inherit; }
 }
 
 .hl-fix {
-  background: rgba(74, 222, 128, 0.2);
+  background-image: linear-gradient(120deg, rgba(74, 222, 128, 0.24), rgba(34, 197, 94, 0.16));
   color: #bbf7d0;
   padding: 1px 6px;
   border-radius: 6px;
@@ -1621,8 +1636,13 @@ button { font: inherit; color: inherit; }
     width: calc(100% - 28px);
   }
 
-  .hero-runway {
-    height: 220vh;
+  .hero-section {
+    height: 92svh;
+    min-height: 580px;
+  }
+
+  .hero-img {
+    object-position: 50% 54%;
   }
 
   .nav-inner {
@@ -1644,11 +1664,25 @@ button { font: inherit; color: inherit; }
   }
 
   .hero-copy {
-    top: 76px;
+    top: clamp(110px, 16vh, 148px);
+  }
+
+  .hero-title {
+    font-size: 2rem;
   }
 
   .hero-sub {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
+    max-width: 330px;
+  }
+
+  .dark-world {
+    margin-top: -8vh;
+    padding-top: 1vh;
+  }
+
+  .section-lineup {
+    padding-top: 22px;
   }
 
   .bento-categories {
@@ -1694,5 +1728,5 @@ button { font: inherit; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .scroll-dot { animation: none; }
+  .hero-scroll-hint svg { animation: none; }
 }

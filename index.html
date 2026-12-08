@@ -8,7 +8,7 @@
   <meta name="description" content="MacBook, Mac mini, iPhone, AirPods e acessórios Apple por encomenda na configuração exata da sua rotina. Consultoria técnica, garantia oficial Apple e entrega em todo o Brasil." />
   <meta property="og:title" content="GenTech — Ecossistema Apple sob medida" />
   <meta property="og:description" content="O setup Apple de quem vive do que cria. Escolha a configuração exata sem pagar por sobra." />
-  <meta property="og:image" content="https://gentechhub.com.br/assets/home/hero-meadow-clean.jpg" />
+  <meta property="og:image" content="https://gentechhub.com.br/assets/home/hero-maria.jpg" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="./assets/logo-gentech-mark.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="./home.css" />
 </head>
 <body>
+  <!-- Barra fina de progresso de rolagem em verde esmeralda -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- Navegação flutuante em vidro fosco -->
   <header class="site-nav" id="siteNav">
     <div class="nav-inner">
@@ -43,70 +46,40 @@
 
   <main id="topo">
     <!-- =========================================================
-         HERO: GRAMADO COM VENTO + PRODUTOS DESCENDO NO SCROLL
-         + TRANSIÇÃO CONTÍNUA ESCURECENDO ATÉ A LINHA APPLE 2026
+         HERO: IMAGEM DA MARIA + ANIMAÇÃO SUAVE DE SCROLL
+         E ESCURECIMENTO CONTÍNUO DIRETO PARA A LINHA APPLE 2026
          ========================================================= -->
-    <section class="hero-runway" id="heroRunway" aria-label="Apresentação GenTech">
-      <div class="hero-sticky" id="heroSticky">
-        <!-- Palco com proporção travada 16:9 (cover inteligente) para manter
-             o gramado, a mesa e os 4 produtos alinhados ao pixel em qualquer tela -->
-        <div class="scene-frame" id="sceneFrame">
-          <img
-            id="meadowFallback"
-            class="meadow-img"
-            src="./assets/home/hero-meadow-clean.jpg"
-            alt="Campo gramado iluminado ao entardecer com mesa de madeira"
-            decoding="async"
-            fetchpriority="high"
-          />
-          <canvas id="meadowCanvas" class="meadow-canvas" aria-hidden="true"></canvas>
-          <canvas id="windParticles" class="wind-particles" aria-hidden="true"></canvas>
-
-          <!-- Sombras de contato na mesa de madeira (ficam mais nítidas quando cada item pousa) -->
-          <div class="desk-shadow shadow-iphone" id="shadowIphone" aria-hidden="true"></div>
-          <div class="desk-shadow shadow-macbook" id="shadowMacbook" aria-hidden="true"></div>
-          <div class="desk-shadow shadow-airpods" id="shadowAirpods" aria-hidden="true"></div>
-          <div class="desk-shadow shadow-macmini" id="shadowMacmini" aria-hidden="true"></div>
-
-          <!-- 4 produtos Apple flutuando no ar e pousando suavemente na mesa no scroll -->
-          <div class="hero-device dev-iphone" id="devIphone">
-            <img src="./assets/home/hero-iphone.png" alt="iPhone" draggable="false" />
-          </div>
-          <div class="hero-device dev-macbook" id="devMacbook">
-            <img src="./assets/home/hero-macbook.png" alt="MacBook" draggable="false" />
-          </div>
-          <div class="hero-device dev-airpods" id="devAirpods">
-            <img src="./assets/home/hero-airpods.png" alt="AirPods Pro" draggable="false" />
-          </div>
-          <div class="hero-device dev-macmini" id="devMacmini">
-            <img src="./assets/home/hero-macmini.png" alt="Mac mini" draggable="false" />
-          </div>
-        </div>
-
-        <!-- Scrim superior sutil para leitura cristalina da headline no céu -->
-        <div class="hero-top-vignette" aria-hidden="true"></div>
-
-        <!-- Camada de escurecimento contínuo controlada pelo scroll -->
-        <div class="hero-darken-veil" id="heroDarkenVeil" aria-hidden="true"></div>
-        <div class="hero-emerald-mist" id="heroEmeraldMist" aria-hidden="true"></div>
-
-        <!-- Headline compacta no céu (sem encostar nos produtos flutuantes) -->
-        <div class="hero-copy" id="heroCopy">
-          <h1 class="hero-title">O setup Apple de quem <em>trabalha sério</em>.</h1>
-          <p class="hero-sub">MacBook, Mac mini, iPhone e áudio sob encomenda na configuração exata da sua rotina.</p>
-        </div>
-
-        <!-- Indicador de rolagem discreto -->
-        <div class="hero-scroll-hint" id="heroScrollHint">
-          <span>Role para pousar o setup na mesa</span>
-          <span class="scroll-pill" aria-hidden="true">
-            <span class="scroll-dot"></span>
-          </span>
-        </div>
-
-        <!-- Ponte invisível inferior para emendar na cor exata do fundo escuro -->
-        <div class="hero-bottom-seam" aria-hidden="true"></div>
+    <section class="hero-section" id="heroSection" aria-label="Apresentação GenTech">
+      <div class="hero-media" id="heroMedia">
+        <img
+          src="./assets/home/hero-maria.jpg"
+          alt="Ecossistema Apple sobre mesa de madeira em campo gramado ao entardecer"
+          class="hero-img"
+          decoding="async"
+          fetchpriority="high"
+        />
       </div>
+
+      <!-- Contraste suave no céu + camada de escurecimento no scroll -->
+      <div class="hero-top-vignette" aria-hidden="true"></div>
+      <div class="hero-darken-veil" id="heroDarkenVeil" aria-hidden="true"></div>
+      <div class="hero-bottom-seam" aria-hidden="true"></div>
+
+      <!-- Conteúdo principal equilibrado no céu acima dos produtos -->
+      <div class="hero-copy" id="heroCopy">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>GenTech · Ecossistema Apple</span>
+        </div>
+        <h1 class="hero-title">O setup Apple de quem <em>trabalha sério</em>.</h1>
+        <p class="hero-sub">MacBook, Mac mini, iPhone e áudio sob encomenda na configuração exata da sua rotina.</p>
+      </div>
+
+      <!-- Indicador discreto de rolagem na base -->
+      <a class="hero-scroll-hint" id="heroScrollHint" href="#linha-apple" aria-label="Ver Linha Apple 2026">
+        <span>Explorar Linha Apple 2026</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+      </a>
     </section>
 
     <!-- =========================================================
