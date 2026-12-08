@@ -1,5 +1,5 @@
 (function () {
-  var WHATSAPP = "5522996189952";
+  var WHATSAPP = "5522988572069";
 
   // Tema claro/escuro sincronizado com o Link na Bio
   var root = document.documentElement;

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var WHATSAPP = "5522996189952";
+  var WHATSAPP = "5522988572069";
   document.documentElement.classList.add("js");
 
   var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -497,8 +497,8 @@
       banner: null
     },
     mac: {
-      kicker: "Linha Mac · Chip M5, Pro, Max e Desktop",
-      title: "MacBook & Mac mini",
+      kicker: "Linha Mac & iPad · Chip M5, Pro, Max e Desktop",
+      title: "MacBook, Mac mini & iPad",
       sub: "Configurações reais alinhadas ao catálogo GenTech — fechamos tela, memória RAM, SSD e cor antes do pedido.",
       products: [
         {
@@ -508,22 +508,22 @@
           msg: "Olá! Quero cotar o MacBook Air M5 por encomenda na GenTech."
         },
         {
-          badge: 'Pro 14" equilibrado',
-          name: 'MacBook Pro M5 (14")',
-          specs: "16GB ou 24GB RAM · 512GB ou 1TB SSD · Tela Liquid Retina XDR, cooler ativo e portas completas.",
-          msg: 'Olá! Quero cotar o MacBook Pro 14" M5 por encomenda na GenTech.'
-        },
-        {
-          badge: "4K, 3D, CAD e IA",
-          name: 'MacBook Pro M5 Pro / Max (14" ou 16")',
-          specs: "24GB, 36GB ou 48GB RAM · 1TB ou 2TB SSD · Performance contínua para projetos pesados.",
-          msg: "Olá! Quero cotar o MacBook Pro M5 Pro / Max por encomenda na GenTech."
+          badge: "Pro 14\" / 16\" M5, Pro e Max",
+          name: 'MacBook Pro M5 / Pro / Max',
+          specs: "16GB a 48GB RAM · 512GB a 2TB SSD · Tela Liquid Retina XDR e potência contínua para 4K, 3D, CAD e IA.",
+          msg: "Olá! Quero cotar o MacBook Pro M5 por encomenda na GenTech."
         },
         {
           badge: "Setup fixo na mesa",
           name: "Mac mini & Mac Studio",
           specs: "Mac mini (16GB ou 24GB · 256GB ou 512GB) e Mac Studio (36GB · 512GB) para quem usa monitor externo.",
           msg: "Olá! Quero cotar um Mac mini ou Mac Studio por encomenda na GenTech."
+        },
+        {
+          badge: "Criação e mobilidade",
+          name: "iPad Pro M5 & iPad Air",
+          specs: "Telas de 11\" ou 13\", compatível com Apple Pencil Pro e Magic Keyboard para criação, estudo e gestão.",
+          msg: "Olá! Quero cotar um iPad Pro / iPad Air por encomenda na GenTech."
         }
       ],
       banner: {

@@ -1094,22 +1094,36 @@ html.tab-hidden * {
   filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.82));
 }
 
-.cat-bg-mac {
-  width: 106%;
-  left: -3%;
+.cat-bg-ipad {
+  position: absolute;
+  width: 45%;
+  height: auto;
+  right: 2%;
   bottom: 24%;
+  z-index: -2;
+  pointer-events: none;
+  transform: translate3d(0, calc(var(--py, 0px) * 0.6), 0) rotate(5deg);
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.85));
+  transition: transform 0.65s var(--spring);
+}
+
+.cat-bg-mac {
+  width: 72%;
+  left: 1%;
+  bottom: 16%;
+  z-index: -1;
 }
 
 .cat-bg-mini {
   position: absolute;
-  width: 30%;
+  width: 28%;
   height: auto;
   right: 7%;
   bottom: 9%;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   transform: translate3d(0, calc(var(--py, 0px) * -0.5), 0);
-  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.85));
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.88));
   transition: transform 0.65s var(--spring);
 }
 
@@ -1162,6 +1176,10 @@ html.tab-hidden * {
 
 .cat-card:hover .cat-bg-mini {
   transform: translate3d(0, calc(var(--py, 0px) * -0.5 - 4px), 0) scale(1.06);
+}
+
+.cat-card:hover .cat-bg-ipad {
+  transform: translate3d(4px, calc(var(--py, 0px) * 0.6 - 6px), 0) rotate(7deg) scale(1.04);
 }
 
 .cat-top {
@@ -2306,15 +2324,21 @@ html.tab-hidden * {
   .cat-tall { min-height: 370px; }
   .cat-short { min-height: 235px; }
 
-  .cat-bg-mac {
-    width: 96%;
-    left: 2%;
+  .cat-bg-ipad {
+    width: 37%;
+    right: 3%;
     bottom: 22%;
+  }
+
+  .cat-bg-mac {
+    width: 63%;
+    left: 3%;
+    bottom: 15%;
   }
 
   .cat-bg-mini {
     width: 24%;
-    right: 6%;
+    right: 7%;
     bottom: 8%;
   }
 
