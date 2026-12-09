@@ -42,6 +42,7 @@
     categoria: "TODOS",
     busca: "",
     parcelas: 0, // 0 = Pix à vista
+    soComPreco: false,
     corPorConfig: {},
   };
 
@@ -166,9 +167,10 @@
     var seminovos = state.dados.seminovos || [];
     var contagens = {};
     lacrados.forEach(function (m) {
-      contagens[m.categoria] = (contagens[m.categoria] || 0) + m.configuracoes.length;
+      var n = m.configuracoes.filter(function (c) { return !state.soComPreco || c.precoCentavos != null; }).length;
+      if (n) contagens[m.categoria] = (contagens[m.categoria] || 0) + n;
     });
-    var totalConfigs = lacrados.reduce(function (s, m) { return s + m.configuracoes.length; }, 0) + seminovos.length;
+    var totalConfigs = Object.keys(contagens).reduce(function (s, k) { return s + contagens[k]; }, 0) + seminovos.length;
 
     var itens = [{ chave: "TODOS", rotulo: "Todos", qtd: totalConfigs }];
     (state.dados.categorias || []).forEach(function (cat) {
@@ -180,23 +182,40 @@
       itens.push({ chave: "SEMINOVOS", rotulo: "Seminovos", qtd: seminovos.length });
     }
 
-    catBar.innerHTML = itens
-      .map(function (it) {
-        var active = state.categoria === it.chave ? " is-active" : "";
-        return (
-          '<button type="button" class="cat-chip' + active + '" role="tab" aria-selected="' + (state.categoria === it.chave) + '" data-cat="' + esc(it.chave) + '">' +
-          esc(it.rotulo) + "<span>" + it.qtd + "</span></button>"
-        );
-      })
-      .join("");
+    var temSemEstoque = lacrados.some(function (m) {
+      return m.configuracoes.some(function (c) { return c.precoCentavos == null; });
+    });
 
-    catBar.querySelectorAll(".cat-chip").forEach(function (btn) {
+    catBar.innerHTML =
+      itens
+        .map(function (it) {
+          var active = state.categoria === it.chave ? " is-active" : "";
+          return (
+            '<button type="button" class="cat-chip' + active + '" role="tab" aria-selected="' + (state.categoria === it.chave) + '" data-cat="' + esc(it.chave) + '">' +
+            esc(it.rotulo) + "<span>" + it.qtd + "</span></button>"
+          );
+        })
+        .join("") +
+      (temSemEstoque
+        ? '<button type="button" class="cat-chip cat-chip-toggle' + (state.soComPreco ? " is-active" : "") + '" id="toggleSoPreco" aria-pressed="' + state.soComPreco + '">Só com preço</button>'
+        : "");
+
+    catBar.querySelectorAll(".cat-chip[data-cat]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.categoria = btn.getAttribute("data-cat") || "TODOS";
         renderCatBar();
         renderLista();
       });
     });
+
+    var toggleBtn = document.getElementById("toggleSoPreco");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", function () {
+        state.soComPreco = !state.soComPreco;
+        renderCatBar();
+        renderLista();
+      });
+    }
   }
 
   function formatarPrecoLinha(precoCentavos) {
@@ -241,9 +260,11 @@
       (state.dados.lacrados || []).forEach(function (m) {
         if (state.categoria !== "TODOS" && m.categoria !== state.categoria) return;
         var configs = m.configuracoes.filter(function (c) {
+          if (state.soComPreco && c.precoCentavos == null) return false;
           if (!q) return true;
-          var coresTxt = c.precos.map(function (p) { return p.corNome || ""; }).join(" ");
-          return norm(m.nome + " " + c.rotulo + " " + coresTxt + " " + (ROTULO_CATEGORIA[m.categoria] || "")).indexOf(q) !== -1;
+          var coresTxt = (c.precos || []).map(function (p) { return p.corNome || ""; }).join(" ");
+          var coresModeloTxt = (m.cores || []).map(function (p) { return p.nome || ""; }).join(" ");
+          return norm(m.nome + " " + c.rotulo + " " + coresTxt + " " + coresModeloTxt + " " + (ROTULO_CATEGORIA[m.categoria] || "")).indexOf(q) !== -1;
         });
         if (!configs.length) return;
         if (!porCat[m.categoria]) porCat[m.categoria] = [];
@@ -308,9 +329,27 @@
         var cards = g.modelos
           .map(function (entry) {
             var m = entry.modelo;
+            var temAlgumPreco = entry.configs.some(function (c) { return c.precoCentavos != null; });
             var rows = entry.configs
               .map(function (c) {
                 var precos = c.precos || [];
+                var temPreco = c.precoCentavos != null && precos.length > 0;
+                if (!temPreco) {
+                  var msgC = "Oi! Vi na tabela da GenTech o " + m.nome + " " + c.rotulo + " (sob consulta). Pode me passar o valor e prazo por encomenda?";
+                  return (
+                    '<div class="config-row">' +
+                    '<div class="config-info">' +
+                    '<span class="config-label">' + esc(c.rotulo) + "</span>" +
+                    '<span class="config-meta">Por encomenda</span>' +
+                    "</div>" +
+                    '<div class="config-price-col">' +
+                    '<span class="price-main is-consult">Sob consulta</span>' +
+                    '<span class="price-sub is-consult">Cotar no WhatsApp</span>' +
+                    "</div>" +
+                    '<a class="row-wa is-consult" href="' + linkWa(msgC) + '" target="_blank" rel="noopener noreferrer" aria-label="Cotar ' + esc(m.nome + " " + c.rotulo) + ' no WhatsApp" title="Cotar no WhatsApp">' + iconeWa() + "</a>" +
+                    "</div>"
+                  );
+                }
                 var corEscolhidaId = state.corPorConfig[c.id];
                 var ativo = precos[0];
                 if (corEscolhidaId) {
@@ -359,8 +398,8 @@
               .join("");
 
             return (
-              '<article class="model-card">' +
-              '<div class="model-head"><h3 class="model-name">' + esc(m.nome) + '</h3><span class="model-tag">Lacrado</span></div>' +
+              '<article class="model-card' + (temAlgumPreco ? "" : " is-consult") + '">' +
+              '<div class="model-head"><h3 class="model-name">' + esc(m.nome) + '</h3><span class="model-tag' + (temAlgumPreco ? "" : " is-consult") + '">' + (temAlgumPreco ? "Lacrado" : "Sob consulta") + "</span></div>" +
               '<div class="config-list">' + rows + "</div>" +
               "</article>"
             );
