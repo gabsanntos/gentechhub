@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tabela de Preços | GenTech</title>
+  <meta name="description" content="Tabela de preços atualizada da GenTech: iPhone, MacBook, Mac mini, iPad e AirPods lacrados sob encomenda no Pix ou parcelado no cartão." />
+  <meta name="theme-color" content="#060b08" />
+  <meta property="og:title" content="Tabela de Preços — GenTech" />
+  <meta property="og:description" content="Valores atualizados no Pix e no cartão. Produtos Apple lacrados sob encomenda com garantia oficial Apple." />
+  <meta property="og:image" content="https://gentechhub.com.br/assets/capa-mac-ideal.jpg" />
+  <link rel="icon" type="image/png" href="../assets/logo-gentech-mark.png" />
+  <link rel="apple-touch-icon" href="../assets/logo-gentech-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tabela.css?v=20261209a" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("gentech_bio_theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-beam"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+  </div>
+
+  <main class="shell">
+    <!-- Barra superior -->
+    <header class="topbar">
+      <a href="../link-bio/" class="back-pill" aria-label="Voltar para os links da GenTech">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <span>Links</span>
+      </a>
+
+      <a href="../" class="brand-center" aria-label="GenTech início">
+        <img src="../assets/logo-gentech-white.png" alt="GenTech" class="brand-logo logo-dark-only" width="629" height="169" decoding="async" />
+        <img src="../assets/logo-gentech-full.png" alt="GenTech" class="brand-logo logo-light-only" width="624" height="170" decoding="async" />
+      </a>
+
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar modo claro e escuro" title="Alternar tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Cabeçalho da tabela -->
+    <section class="hero">
+      <div class="status-pill" id="updatedPill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="updatedText">Carregando preços atualizados…</span>
+      </div>
+      <h1>Tabela de <span class="accent">Preços</span></h1>
+      <p class="lead">Produtos Apple lacrados sob encomenda com 1 ano de garantia oficial Apple e envio segurado para todo o Brasil.</p>
+    </section>
+
+    <!-- Controles: busca, categorias e forma de pagamento -->
+    <section class="controls" aria-label="Filtros e simulação de pagamento">
+      <div class="search-row">
+        <label class="search-box" for="searchInput">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" placeholder="Buscar modelo ou memória (ex.: 17 Pro, Air M5, 512GB)…" autocomplete="off" />
+          <button type="button" class="search-clear" id="searchClear" aria-label="Limpar busca" hidden>×</button>
+        </label>
+
+        <div class="pay-bar" id="payBar" aria-label="Simular forma de pagamento">
+          <button type="button" class="pay-chip is-active" data-parcelas="0">Pix</button>
+        </div>
+      </div>
+
+      <div class="cat-bar" id="catBar" role="tablist" aria-label="Categorias"></div>
+    </section>
+
+    <!-- Lista de preços -->
+    <section id="contentArea" class="content-area" aria-live="polite">
+      <div class="skeleton-grid" aria-hidden="true">
+        <div class="skel-card"></div>
+        <div class="skel-card"></div>
+        <div class="skel-card"></div>
+        <div class="skel-card"></div>
+      </div>
+    </section>
+
+    <!-- Aviso de validade e CTA sob medida -->
+    <section class="footnote-card">
+      <div class="footnote-text">
+        <strong>Procura outra configuração ou quer usar seu Apple na troca?</strong>
+        <p>Valores atualizados conforme a tabela do dia e sujeitos à variação de estoque. Encomenda formalizada com contrato digital antes do pagamento.</p>
+      </div>
+      <div class="footnote-actions">
+        <a class="btn-emerald" id="ctaWaGeral" href="https://wa.me/5522988572069?text=Oi!%20Vi%20a%20tabela%20de%20pre%C3%A7os%20da%20GenTech%20e%20quero%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener noreferrer">
+          <span>Falar no WhatsApp</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <a class="btn-ghost" href="../mac-ideal/">Descobrir meu Mac Ideal</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>GenTech · R. Conselheiro Macedo Soares, 117 — Centro, Araruama · RJ</p>
+      <div class="footer-links">
+        <a href="../">Site</a>
+        <a href="../link-bio/">Link na Bio</a>
+        <a href="../mac-ideal/">Mac Ideal</a>
+        <a href="https://instagram.com/gentech_iphones" target="_blank" rel="noopener noreferrer">@gentech_iphones</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./tabela.js?v=20261209a" defer></script>
+</body>
+</html>
