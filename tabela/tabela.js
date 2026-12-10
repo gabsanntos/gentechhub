@@ -110,6 +110,9 @@
     var taxas = state.dados.taxas || [];
     var destaque = state.dados.parcelasDestaque;
     var maxP = state.dados.maxParcelas || 0;
+    // Sem taxas (a GenTech mostra só o valor à vista; parcelamento é no WhatsApp): sem botões de pagamento.
+    payBar.hidden = !taxas.length;
+    if (!taxas.length) return;
 
     var botoes = [0];
     [12, 18, 21].forEach(function (p) {
@@ -241,7 +244,7 @@
     }
     return {
       principal: brl(precoCentavos),
-      secundario: sub || "à vista no Pix",
+      secundario: sub || "à vista no Pix · parcelamento: consulte no WhatsApp",
       resumoWa: brl(precoCentavos) + " no Pix",
     };
   }

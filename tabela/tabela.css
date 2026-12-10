@@ -767,3 +767,6 @@ html[data-theme="light"] .config-row {
   .price-main { font-size: 0.9rem; }
   .price-sub { font-size: 0.7rem; }
 }
+
+/* Sem taxas: só valor à vista, sem a barra de pagamento. */
+.pay-bar[hidden] { display: none; }
